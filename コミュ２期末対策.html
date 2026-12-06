@@ -1,0 +1,3001 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高1 コミュニケーションⅠ 2期末テスト対策</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* スクロールバーの視認性向上（モバイル横タブ用） */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- ヘッダー -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
+          英Ⅰ
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">コミュニケーションⅠ 期末対策</h1>
+          <p class="text-xs text-slate-500 hidden sm:block">Lesson 7 &amp; Lesson 8 完全網羅演習</p>
+        </div>
+      </div>
+
+      <!-- データ管理ボタン -->
+      <div class="flex items-center gap-2">
+        <button id="btn-open-data-modal" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+          <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+          </svg>
+          <span>保存・引き継ぎ</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- メインナビゲーションタブ -->
+    <nav class="max-w-5xl mx-auto px-2 sm:px-4 overflow-x-auto no-scrollbar border-t border-slate-100">
+      <div class="flex items-center space-x-1 sm:space-x-2 py-2 min-w-max" role="tablist">
+        <button type="button" data-tab="home" class="nav-tab px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm">
+          <span>ホーム</span>
+        </button>
+        <button type="button" data-tab="dict" class="nav-tab px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
+          <span>辞書引き</span>
+        </button>
+        <button type="button" data-tab="try" class="nav-tab px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
+          <span>教科書のTRY</span>
+        </button>
+        <button type="button" data-tab="trans" class="nav-tab px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
+          <span>本文和訳</span>
+        </button>
+        <button type="button" data-tab="vocab" class="nav-tab px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 text-slate-600 hover:bg-slate-100">
+          <span>単語</span>
+        </button>
+        <button type="button" data-tab="mistakes" class="nav-tab px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200">
+          <span>間違えた問題</span>
+          <span id="mistake-badge" class="px-2 py-0.5 text-xs font-bold rounded-full bg-rose-600 text-white">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- トースト通知エリア（alert()の代替） -->
+  <div id="toast-container" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-80 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- メインコンテンツ -->
+  <main id="app-main" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+    <!-- JavaScriptで動的に描画 -->
+  </main>
+
+  <!-- データ管理・確認モーダル -->
+  <div id="data-modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl border border-slate-200">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-slate-900">学習データの保存・引き継ぎ</h2>
+        <button id="btn-close-data-modal" type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+        間違えた問題やTRYのチェック状態はこの端末のブラウザに<strong>自動保存</strong>されます。スマホとPC間でデータを移行したい場合は、バックアップデータの書き出し・読み込みをご利用ください。
+      </p>
+
+      <div class="space-y-4">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <h3 class="text-sm font-bold text-slate-800 mb-1">1. バックアップを書き出す</h3>
+          <p class="text-xs text-slate-500 mb-3">現在の学習データをテキスト形式でコピー、またはJSONファイルとして保存します。</p>
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-export-json" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+              JSONファイルを保存
+            </button>
+            <button id="btn-copy-json" type="button" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">
+              クリップボードにコピー
+            </button>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <h3 class="text-sm font-bold text-slate-800 mb-1">2. バックアップを読み込む</h3>
+          <p class="text-xs text-slate-500 mb-2">書き出したバックアップ文字列を貼り付けて復元します。</p>
+          <textarea id="import-json-text" rows="3" placeholder='{"mistakes":[...], ...}' class="w-full rounded-xl border border-slate-300 p-2.5 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-2"></textarea>
+          <div class="flex items-center justify-between gap-2">
+            <button id="btn-import-json" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+              データを復元する
+            </button>
+            <button id="btn-reset-all" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition">
+              全データ初期化
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- リセット確認用カスタムダイアログ（confirm()不使用） -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="text-base font-bold text-slate-900 mb-2">データを初期化しますか？</h3>
+      <p class="text-sm text-slate-600 mb-5">間違えた問題リストやチェック履歴がすべて削除されます。この操作は取り消せません。</p>
+      <div class="flex justify-end gap-2">
+        <button id="btn-cancel-reset" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">キャンセル</button>
+        <button id="btn-confirm-reset" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white">初期化する</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. マスターデータ定義（コミュⅠ２期末対策.docx 完全準拠・ヒントなし）
+    // =========================================================================
+
+    /**
+     * 辞書引きプリントデータ
+     * type:
+     *  - 'blank': （）内穴埋め問題（完全一致判定）
+     *  - 'translation': 和訳問題（全文記述・自己採点）
+     *  - 'rewrite': 言い換え・英作文問題（全文記述・完全一致判定）
+     */
+    const DICT_GROUPS = [
+      // --- Lesson 7 ---
+      {
+        id: 'L7-1',
+        lesson: 'Lesson 7',
+        title: '1) an/the other',
+        items: [
+          {
+            id: 'dict-L7-1-1',
+            type: 'blank',
+            prompt: 'He was holding the phone to his ear with one hand and making a not with (   )(   ).',
+            blanks: ['the', 'other'],
+            answerDisplay: 'He was holding the phone to his ear with one hand and making a not with (the)(other).',
+            explanation: '【テーマ：an/the other】手は全部で2つあるため、「一方（one）」に対する「残りのもう1つ（特定できる単数）」には the other を使います。'
+          },
+          {
+            id: 'dict-L7-1-2',
+            type: 'blank',
+            prompt: 'Here are some candies. I’ll take two and let you have (   )(   ).',
+            blanks: ['the', 'others'],
+            answerDisplay: 'Here are some candies. I’ll take two and let you have (the)(others).',
+            explanation: '【テーマ：an/the other】いくつかあるキャンディのうち2つを取り、「残りのすべて（特定できる複数）」を指すため the others を使います。'
+          },
+          {
+            id: 'dict-L7-1-3',
+            type: 'blank',
+            prompt: 'Some people like coffee, (   ) like tea.',
+            blanks: ['others'],
+            answerDisplay: 'Some people like coffee, (others) like tea.',
+            explanation: '【テーマ：an/the other】全体数が特定されておらず、「〜な人々もいれば、別の（不特定の）人々もいる」と対比するときは、the をつけずに others を使います（Some 〜, others ... の形）。'
+          },
+          {
+            id: 'dict-L7-1-4',
+            type: 'blank',
+            prompt: 'Of the three people, one took a taxi, (   ) took a train, and (   )(   ) walked home.',
+            blanks: ['another', 'the', 'other'],
+            answerDisplay: 'Of the three people, one took a taxi, (another) took a train, and (the)(other) walked home.',
+            explanation: '【テーマ：an/the other】3人を順に挙げるときは「1人目：one」「2人目（不特定のもう1人）：another」「最後の1人（特定できる残り）：the other」の順に表します。'
+          },
+          {
+            id: 'dict-L7-1-5',
+            type: 'blank',
+            prompt: '他方では… (   )(   )(   )(   )',
+            blanks: ['on', 'the', 'other', 'hand'],
+            answerDisplay: '他方では… (on the other hand)',
+            explanation: '【テーマ：an/the other】2つの側面を対比させる定型表現です。「もう一方の手（側面）では」という意味から on the other hand となります。'
+          },
+          {
+            id: 'dict-L7-1-6',
+            type: 'blank',
+            prompt: '言い換えれば… (   )(   )(   )',
+            blanks: ['in', 'other', 'words'],
+            answerDisplay: '言い換えれば… (in other words)',
+            explanation: '【テーマ：an/the other】「別の言葉で言えば」を表す定型表現です。言葉は複数あるため words を複数形にし、不特定の「別の」を表す other を使います。'
+          }
+        ]
+      },
+      {
+        id: 'L7-2',
+        lesson: 'Lesson 7',
+        title: '2) go with',
+        items: [
+          {
+            id: 'dict-L7-2-1',
+            type: 'translation',
+            prompt: 'Red wine goes well with meat',
+            instruction: '次の英文を和訳せよ。',
+            answerDisplay: '赤ワインは肉料理ととても合います',
+            explanation: '【テーマ：go with】「go (well) with A」は「Aと（よく）合う、調和する」という意味の重要熟語です。食べ物と飲み物の相性や色・服装の組み合わせなどに使われます。'
+          }
+        ]
+      },
+      {
+        id: 'L7-3',
+        lesson: 'Lesson 7',
+        title: '3) in question',
+        items: [
+          {
+            id: 'dict-L7-3-1',
+            type: 'translation',
+            prompt: 'the person in question',
+            instruction: '次の表現を和訳せよ。',
+            answerDisplay: '問題となっている人',
+            explanation: '【テーマ：in question】名詞の後ろに置く「in question」は「問題となっている、話題になっている、該当の」という意味を表します（疑問に思われている、という意味ではない点に注意）。'
+          }
+        ]
+      },
+      {
+        id: 'L7-4',
+        lesson: 'Lesson 7',
+        title: '4) have to do with',
+        items: [
+          {
+            id: 'dict-L7-4-1',
+            type: 'translation',
+            prompt: 'This e-mail has to do with you',
+            instruction: '次の英文を和訳せよ。',
+            answerDisplay: 'このEメールは君に関係がある',
+            explanation: '【テーマ：have to do with】「have to do with A」は「Aと関係がある」という頻出表現です。「関係がない」は have nothing to do with A、「大いに関係がある」は have much [a lot] to do with A で表します。'
+          }
+        ]
+      },
+      {
+        id: 'L7-5',
+        lesson: 'Lesson 7',
+        title: '5) figure',
+        items: [
+          {
+            id: 'dict-L7-5-1',
+            type: 'translation',
+            prompt: 'unemployment figures',
+            instruction: '次の表現を和訳せよ。',
+            answerDisplay: '失業者数',
+            explanation: '【テーマ：figure】多義語 figure の「数字、数値、統計データ」という意味の用法です（unemployment＝失業）。'
+          },
+          {
+            id: 'dict-L7-5-2',
+            type: 'translation',
+            prompt: 'a political figure',
+            instruction: '次の表現を和訳せよ。',
+            answerDisplay: '政治会の立役者、重要人物',
+            explanation: '【テーマ：figure】多義語 figure の「人物、大物」という意味の用法です。歴史や政治などの分野で目立つ人物を指すときによく使われます。'
+          },
+          {
+            id: 'dict-L7-5-3',
+            type: 'translation',
+            prompt: 'keep one’s figure',
+            instruction: '次の表現を和訳せよ。',
+            answerDisplay: '体形を維持する',
+            explanation: '【テーマ：figure】多義語 figure の「体形、姿、スタイル」という意味の用法です。'
+          },
+          {
+            id: 'dict-L7-5-4',
+            type: 'translation',
+            prompt: 'See Figure2',
+            instruction: '次の表現を和訳せよ。',
+            answerDisplay: '図２を見よ',
+            explanation: '【テーマ：figure】多義語 figure の「図、図表、挿絵」という意味の用法です。説明文や論文・教科書などで「図〜」と示すときに使われます（略して Fig. 2 と書くこともあります）。'
+          },
+          {
+            id: 'dict-L7-5-5',
+            type: 'translation',
+            prompt: 'I can’t figure him out',
+            instruction: '次の英文を和訳せよ。',
+            answerDisplay: '彼は何を考えているかわからない',
+            explanation: '【テーマ：figure】動詞句「figure A out」は「（考えて）Aを理解する、解明する」という意味です。目的語が代名詞（him）の場合は必ず figure と out の間に置きます。'
+          }
+        ]
+      },
+      {
+        id: 'L7-6',
+        lesson: 'Lesson 7',
+        title: '6) sharp',
+        items: [
+          {
+            id: 'dict-L7-6-1',
+            type: 'translation',
+            prompt: 'a sharp needle',
+            instruction: '次の表現を和訳せよ。',
+            answerDisplay: '先のとがった針',
+            explanation: '【テーマ：sharp】sharp の基本イメージ「鋭い」が形状に使われた例で、「（刃物や針などが）鋭利な、先のとがった」という意味になります。'
+          },
+          {
+            id: 'dict-L7-6-2',
+            type: 'translation',
+            prompt: 'a sharp cry',
+            instruction: '次の表現を和訳せよ。',
+            answerDisplay: '甲高い叫び',
+            explanation: '【テーマ：sharp】sharp が音や声に使われると、「耳をつんざくような、甲高い、鋭い」という意味になります。'
+          },
+          {
+            id: 'dict-L7-6-3',
+            type: 'translation',
+            prompt: 'I felt a sharp pain in my chest',
+            instruction: '次の英文を和訳せよ。',
+            answerDisplay: '胸に激痛を感じた',
+            explanation: '【テーマ：sharp】sharp が痛み（pain）に使われると、突き刺すような「激しい、鋭い」という意味になります。'
+          },
+          {
+            id: 'dict-L7-6-4',
+            type: 'translation',
+            prompt: 'Vinegar has a sharp taste',
+            instruction: '次の英文を和訳せよ。',
+            answerDisplay: '酢はすっぱい',
+            explanation: '【テーマ：sharp】sharp が味覚に使われると、舌を刺すような「すっぱい、ピリッとする、辛辣な」という意味になります。'
+          },
+          {
+            id: 'dict-L7-6-5',
+            type: 'translation',
+            prompt: 'A sharp wind blew through the village',
+            instruction: '次の英文を和訳せよ。',
+            answerDisplay: '身を切るような風が村を吹き抜けた',
+            explanation: '【テーマ：sharp】sharp が寒さや風に使われると、肌を刺すように冷たい「身を切るような、厳しい」という意味になります。'
+          }
+        ]
+      },
+      {
+        id: 'L7-7',
+        lesson: 'Lesson 7',
+        title: '7) 関係副詞when/where/why/how',
+        items: [
+          {
+            id: 'dict-L7-7-1',
+            type: 'rewrite',
+            prompt: 'The city has two shopping mall. I live in the city.',
+            instruction: '関係詞を用いて一文に直せ。',
+            answer: 'The city where I live has two shopping mall.',
+            answerDisplay: 'The city where I live has two shopping mall.',
+            explanation: '【テーマ：関係副詞 where】2文目の in the city（場所を表す副詞句）が1文目の先行詞 The city と重なるため、in which ＝ where に変えて先行詞の直後に置きます。'
+          },
+          {
+            id: 'dict-L7-7-2',
+            type: 'rewrite',
+            prompt: 'Friday nights are the time. I can relax on Friday nights.',
+            instruction: '関係詞を用いて一文に直せ。',
+            answer: 'Friday nights are the time when I can relax.',
+            answerDisplay: 'Friday nights are the time when I can relax.',
+            explanation: '【テーマ：関係副詞 when】2文目の on Friday nights（時を表す副詞句）が先行詞 the time と重なるため、on which ＝ when に変えてつなぎます。'
+          },
+          {
+            id: 'dict-L7-7-3',
+            type: 'rewrite',
+            prompt: 'This is the way. I like him for this reason.',
+            instruction: '関係詞を用いて一文に直せ。',
+            answer: 'This is the reason why I like him.',
+            answerDisplay: 'This is the reason why I like him.',
+            explanation: '【テーマ：関係副詞 why】理由を表す先行詞 the reason に合わせ、2文目の for this reason を関係副詞 why（＝ for which）に変えてつなぎます。'
+          },
+          {
+            id: 'dict-L7-7-4',
+            type: 'rewrite',
+            prompt: 'This is the way. The explosion happened in this way.',
+            instruction: '関係詞を用いて一文に直せ。',
+            answer: 'This is how the explosion happened.',
+            answerDisplay: 'This is how the explosion happened.',
+            explanation: '【テーマ：関係副詞 how】方法を表す関係副詞 how は、先行詞 the way と一緒に使うことができない（the way how は不可）ため、the way を省略して This is how 〜 とします。'
+          }
+        ]
+      },
+      {
+        id: 'L7-8',
+        lesson: 'Lesson 7',
+        title: '8) seem to do',
+        items: [
+          {
+            id: 'dict-L7-8-1',
+            type: 'rewrite',
+            prompt: 'She seems to be really excited today.',
+            instruction: 'Itを主語にしてほぼ同じ内容になるように書き換えよ。',
+            answer: 'It seems that she is really excited today.',
+            answerDisplay: 'It seems that she is really excited today.',
+            explanation: '【テーマ：seem to do】「S seems to do 〜」は「It seems that S + V 〜」に書き換えられます。to の後ろが原形（to be）なので、主節（seems）と同じ現在時制（is）にします。'
+          },
+          {
+            id: 'dict-L7-8-2',
+            type: 'rewrite',
+            prompt: 'The boy appears to have been injured.',
+            instruction: 'Itを主語にしてほぼ同じ内容になるように書き換えよ。',
+            answer: 'It appears that the boy was injured.',
+            answerDisplay: 'It appears that the boy was injured.',
+            explanation: '【テーマ：seem to do】appear も seem と同じ構文をとります。to の後ろが完了形（to have been injured）になっているため、主節（appears：現在）より前の時制である過去形（was injured）にします。'
+          }
+        ]
+      },
+
+      // --- Lesson 8 ---
+      {
+        id: 'L8-9',
+        lesson: 'Lesson 8',
+        title: '9) native',
+        items: [
+          {
+            id: 'dict-L8-9-1',
+            type: 'translation',
+            prompt: 'one’s native language',
+            instruction: '次の表現を和訳せよ。',
+            answerDisplay: '母国語',
+            explanation: '【テーマ：native】native は「生まれた土地の、生来の」という形容詞で、native language（または mother tongue）で「母国語」を表します。'
+          },
+          {
+            id: 'dict-L8-9-2',
+            type: 'translation',
+            prompt: 'What birds are native to Japan?',
+            instruction: '次の英文を和訳せよ。',
+            answerDisplay: '日本固有の鳥は何ですか？',
+            explanation: '【テーマ：native】「be native to A」は動植物などが「A原産の、A固有の」という意味を表す重要熟語です。'
+          }
+        ]
+      },
+      {
+        id: 'L8-10',
+        lesson: 'Lesson 8',
+        title: '10) population',
+        items: [
+          {
+            id: 'dict-L8-10-1',
+            type: 'blank',
+            prompt: 'How many people live in China? = (   ) is the population of China?',
+            blanks: ['What'],
+            answerDisplay: 'How many people live in China? = (What) is the population of China?',
+            explanation: '【テーマ：population】人口（population）を尋ねるときは、How many ではなく疑問詞 What を使って「What is the population of 〜?」とします。'
+          },
+          {
+            id: 'dict-L8-10-2',
+            type: 'blank',
+            prompt: 'How many people live in China? = (   )(   ) is the population of China?',
+            blanks: ['How', 'large'],
+            answerDisplay: 'How many people live in China? = (How)(large) is the population of China?',
+            explanation: '【テーマ：population】英語では人口の多さ・少なさを large / small で表すため、「どのくらい人口が多いか」を尋ねるときは How large を使います（How many は不可）。'
+          }
+        ]
+      },
+      {
+        id: 'L8-11',
+        lesson: 'Lesson 8',
+        title: '11) trip',
+        items: [
+          {
+            id: 'dict-L8-11-1',
+            type: 'blank',
+            prompt: 'インドへ旅行する = (   ) a trip to India',
+            blanks: ['make'],
+            answerDisplay: 'インドへ旅行する = (make) a trip to India',
+            explanation: '【テーマ：trip】「〜へ旅行する」は make a trip to 〜 / take a trip to 〜 / go on a trip to 〜 の3パターンで表せます。ここでは make が入ります。'
+          },
+          {
+            id: 'dict-L8-11-2',
+            type: 'blank',
+            prompt: 'インドへ旅行する = (   ) a trip to India',
+            blanks: ['take'],
+            answerDisplay: 'インドへ旅行する = (take) a trip to India',
+            explanation: '【テーマ：trip】「〜へ旅行する」を表す take a trip to 〜 の形です（make a trip to 〜 と同様によく使われます）。'
+          },
+          {
+            id: 'dict-L8-11-3',
+            type: 'blank',
+            prompt: 'インドへ旅行する = (   )(   ) a trip to India',
+            blanks: ['go', 'on'],
+            answerDisplay: 'インドへ旅行する = (go)(on) a trip to India',
+            explanation: '【テーマ：trip】動詞 go を使う場合は前置詞 on を伴って「go on a trip to 〜」とします。'
+          }
+        ]
+      },
+      {
+        id: 'L8-12',
+        lesson: 'Lesson 8',
+        title: '12) date',
+        items: [
+          {
+            id: 'dict-L8-12-1',
+            type: 'blank',
+            prompt: 'この風習の起源は１２世紀にさかのぼる。 = The custom (   )(   )(   ) the 12th century.',
+            blanks: ['dates', 'back', 'to'],
+            answerDisplay: 'この風習の起源は１２世紀にさかのぼる。 = The custom (dates)(back)(to) the 12th century.',
+            explanation: '【テーマ：date】「date back to A（＝ date from A）」は「（時代・起源が）Aにさかのぼる」という熟語です。主語 The custom が3人称単数現在なので dates にします。'
+          }
+        ]
+      },
+      {
+        id: 'L8-13',
+        lesson: 'Lesson 8',
+        title: '13) feeling',
+        items: [
+          {
+            id: 'dict-L8-13-1',
+            type: 'translation',
+            prompt: 'I have mixed feelings about the news.',
+            instruction: '次の英文を和訳せよ。',
+            answerDisplay: 'その知らせには複雑な心境です',
+            explanation: '【テーマ：feeling】「have mixed feelings about A」は「Aに対して複雑な感情［心境］を抱いている（うれしいような悲しいような気持ち）」を表す定番表現です。'
+          }
+        ]
+      },
+      {
+        id: 'L8-14',
+        lesson: 'Lesson 8',
+        title: '14) if',
+        items: [
+          {
+            id: 'dict-L8-14-1',
+            type: 'blank',
+            prompt: 'Let me know if he is coming. = Let me know (   ) he is coming',
+            blanks: ['whether'],
+            answerDisplay: 'Let me know if he is coming. = Let me know (whether) he is coming',
+            explanation: '【テーマ：if】動詞 know の目的語になる名詞節を導く if は「〜かどうか」という意味で、whether に言い換えられます。'
+          },
+          {
+            id: 'dict-L8-14-2',
+            type: 'translation',
+            prompt: 'Let me know if he is coming.',
+            instruction: '次の英文を和訳せよ。',
+            answerDisplay: '彼が来るかどうか知らせてください',
+            explanation: '【テーマ：if】ここでの if は「もし〜なら」ではなく、know の目的語となる「〜かどうか（＝ whether）」の意味です。'
+          },
+          {
+            id: 'dict-L8-14-3',
+            type: 'blank',
+            prompt: 'We’ll finish if it takes us all day. = We’ll finish it (   )(   ) it takes us all day',
+            blanks: ['even', 'if'],
+            answerDisplay: 'We’ll finish if it takes us all day. = We’ll finish it (even)(if) it takes us all day',
+            explanation: '【テーマ：if】譲歩の意味を表す if は「たとえ〜だとしても」という意味で、even if に言い換えられます。'
+          },
+          {
+            id: 'dict-L8-14-4',
+            type: 'translation',
+            prompt: 'We’ll finish if it takes us all day.',
+            instruction: '次の英文を和訳せよ。',
+            answerDisplay: 'たとえ丸一日かかったとしても、私たちはそれを終わらせます。',
+            explanation: '【テーマ：if】ここでの if は「たとえ〜だとしても（＝ even if）」という譲歩の意味で使われています。'
+          }
+        ]
+      },
+      {
+        id: 'L8-15',
+        lesson: 'Lesson 8',
+        title: '15) 分詞構文、接続詞',
+        items: [
+          {
+            id: 'dict-L8-15-1',
+            type: 'rewrite',
+            prompt: 'He broke his arm playing soccer on Saturday morning.',
+            instruction: '接続詞を用いて言い換えよ。',
+            answer: 'He broke his arm when he was playing soccer on Saturday morning',
+            answerDisplay: 'He broke his arm when he was playing soccer on Saturday morning',
+            explanation: '【テーマ：分詞構文・接続詞】分詞構文 playing soccer は「サッカーをしていたときに（時）」を表すため、接続詞 when と主語 he、主節（broke：過去）に合わせた過去進行形 was playing を補います。'
+          },
+          {
+            id: 'dict-L8-15-2',
+            type: 'rewrite',
+            prompt: 'She left a note on the door, finding nobody home.',
+            instruction: '接続詞を用いて言い換えよ。',
+            answer: 'She left a note on the door as she found nobody home',
+            answerDisplay: 'She left a note on the door as she found nobody home',
+            explanation: '【テーマ：分詞構文・接続詞】finding nobody home は「家に誰もいなかったので（理由）」を表すため、理由の接続詞 as と主語 she、主節（left：過去）に合わせた過去形 found を補います。'
+          },
+          {
+            id: 'dict-L8-15-3',
+            type: 'rewrite',
+            prompt: 'The captain scored a goal, putting the team into the finals.',
+            instruction: '接続詞を用いて言い換えよ。',
+            answer: 'The captain scored a goal and he put the team into the finals',
+            answerDisplay: 'The captain scored a goal and he put the team into the finals',
+            explanation: '【テーマ：分詞構文・接続詞】文末の分詞構文 putting 〜 は「そしてその結果〜した（付帯状況・連続）」を表すため、接続詞 and と主語 he、過去形 put でつなぎます。'
+          },
+          {
+            id: 'dict-L8-15-4',
+            type: 'rewrite',
+            prompt: 'Written in easy English, the book can be read by even young leaners.',
+            instruction: '接続詞を用いて言い換えよ。',
+            answer: 'As the book was written in easy English, the book can be read by even young leaners',
+            answerDisplay: 'As the book was written in easy English, the book can be read by even young leaners',
+            explanation: '【テーマ：分詞構文・接続詞】過去分詞 Written から始まる分詞構文は受動態（Being written）の省略で、「〜で書かれているので（理由）」を表します。接続詞 As と受動態 was written を補います。'
+          },
+          {
+            id: 'dict-L8-15-5',
+            type: 'translation',
+            prompt: 'I’m against him (=his) getting married.',
+            instruction: '次の英文を和訳せよ。',
+            answerDisplay: '私は彼が結婚することに反対だ',
+            explanation: '【テーマ：動名詞の意味上の主語】動名詞（getting）の直前に目的格（him）または所有格（his）を置くと、「〜が…すること」という意味上の主語になります（be against A＝Aに反対だ）。'
+          },
+          {
+            id: 'dict-L8-15-6',
+            type: 'translation',
+            prompt: 'My mother is in favor of me (=my) appearing on TV.',
+            instruction: '次の英文を和訳せよ。',
+            answerDisplay: '母は私がテレビ出演することに賛成だ',
+            explanation: '【テーマ：動名詞の意味上の主語】動名詞 appearing の意味上の主語として me（または my）が置かれています（be in favor of A＝Aに賛成だ）。'
+          },
+          {
+            id: 'dict-L8-15-7',
+            type: 'translation',
+            prompt: 'The captain approves of everyone (=everyone’s ) going home before the sunset.',
+            instruction: '次の英文を和訳せよ。',
+            answerDisplay: '船長は皆が日没前に帰宅することを認めている',
+            explanation: '【テーマ：動名詞の意味上の主語】動名詞 going の意味上の主語として everyone（または everyone’s）が置かれています（approve of A＝Aを認める、賛成する）。'
+          }
+        ]
+      }
+    ];
+
+    /**
+     * 本文和訳データ（Lesson 7 全8文 ＋ Lesson 8 全6文・構文解説付き）
+     */
+    const TEXT_TRANS_DATA = [
+      {
+        id: 'trans-L7-1',
+        lesson: 'Lesson 7',
+        label: '1)',
+        en: 'Imagine you are in a foreign country where people speak an unfamiliar language.',
+        ja: '人々がなじみのない言語を話す外国にいると想像してみてください。',
+        explanation: '【構文ポイント】命令文 Imagine (that) 〜「〜と想像してみてください」の目的語節の中に、先行詞 a foreign country を修飾する関係副詞 where（＝ in which）が使われています。'
+      },
+      {
+        id: 'trans-L7-2-1',
+        lesson: 'Lesson 7',
+        label: '2) ①',
+        en: 'Researchers have repeated this experiment for all kinds of made-up words with sounds like bouba and kiki.',
+        ja: '研究者たちは、bouba や kiki のような音を持つあらゆる種類の造語を使って、この実験を繰り返してきた。',
+        explanation: '【構文ポイント】現在完了形 have repeated「繰り返してきた」に、all kinds of 〜「あらゆる種類の〜」、made-up words「造語（作り上げられた言葉）」が組み合わさっています。'
+      },
+      {
+        id: 'trans-L7-2-2',
+        lesson: 'Lesson 7',
+        label: '2) ②',
+        en: 'There seems to be something about spiky shapes that makes people call them kiki and rounder curvy shapes bouba.',
+        ja: 'とがった形には、人々にそれらを kiki と呼ばせ、より丸みを帯びた曲線的な形を bouba と呼ばせる何かがあるようだ。',
+        explanation: '【構文ポイント】There seems to be 〜「〜があるようだ」＋関係代名詞 that の節内で使役動詞 make が使われています。call O C（OをCと呼ぶ）が「them（＝spiky shapes）を kiki と、rounder curvy shapes を bouba と」の2つ並列になっています。'
+      },
+      {
+        id: 'trans-L7-3',
+        lesson: 'Lesson 7',
+        label: '3)',
+        en: 'These results are very similar to what I also found with the sounds in ice cream and cracker names.',
+        ja: 'これらの結果は、私がアイスクリームやクラッカーの名前の中の音に関して見つけたこととも非常によく似ている。',
+        explanation: '【構文ポイント】be similar to A「Aに似ている」の A の部分に、関係代名詞 what（＝ the thing which）「〜すること・もの」が置かれています。'
+      },
+      {
+        id: 'trans-L7-4-1',
+        lesson: 'Lesson 7',
+        label: '4) ①',
+        en: 'One study explains that what is going on has to do with how long and how smooth the sounds in question are.',
+        ja: 'ある研究は、起きていることは問題となっている音がどのくらい長く、どのくらい滑らかであるかと関係があると説明している。',
+        explanation: '【構文ポイント】that節内の主語が関係代名詞節 what is going on「起きていること」、動詞が has to do with「〜と関係がある」、前置詞 with の目的語が間接疑問文 how long and how smooth S are「Sがどのくらい長く、どのくらい滑らかであるか」という構造です。in question は直前の the sounds を後ろから修飾しています。'
+      },
+      {
+        id: 'trans-L7-4-2',
+        lesson: 'Lesson 7',
+        label: '4) ②',
+        en: 'To help you get the picture of this',
+        ja: 'このことをあなたがイメージできるように',
+        explanation: '【構文ポイント】文頭の To help は目的を表す不定詞の副詞的用法「〜するために」、help O (to) do「Oが〜するのを助ける」、get the picture of A「Aの状況・全体像をつかむ（イメージする）」が組み合わさっています。'
+      },
+      {
+        id: 'trans-L7-5',
+        lesson: 'Lesson 7',
+        label: '5)',
+        en: 'What I am suggesting is this: When we hear a smooth sound by one of our five senses, we “see” the smooth sound, and we also “taste” it.',
+        ja: '私が示唆しているのは次のことである。私たちが五感の1つによって滑らかな音を聞くとき、私たちはその滑らかな音を「見て」、さらにそれを「味わう」のである。',
+        explanation: '【構文ポイント】主語は関係代名詞 what を使った What I am suggesting「私が示唆していること」。コロン（:）の後ろで this の具体的内容を説明しています。one of ＋複数名詞（our five senses）「五感の1つ」も重要です。'
+      },
+      {
+        id: 'trans-L7-6',
+        lesson: 'Lesson 7',
+        label: '6)',
+        en: 'How much we humans naturally have these links between senses and how much we learn later is not yet clear.',
+        ja: '私たち人間がこれらの感覚間のつながりをどの程度生まれつき持っていて、どの程度あとから学ぶのかはまだ明らかではない。',
+        explanation: '【構文ポイント】「How much 〜（どの程度生まれつき持っているか）」と「how much 〜（どの程度あとから学ぶか）」の2つの間接疑問文（名詞節）が and で結ばれて文全体の主語になっており、動詞 is not yet clear につながっています。'
+      },
+      {
+        id: 'trans-L8-1',
+        lesson: 'Lesson 8',
+        label: 'L8-1)',
+        en: 'Seeing one of the masterpieces of Khmer silk, he knew the quality and skill that people in Cambodia once had was magnificent',
+        ja: 'クメール絹織物の傑作の1つを見て、彼はカンボジアの人々がかつて持っていた品質と技術が素晴らしいものであったことを知った。',
+        explanation: '【構文ポイント】文頭の Seeing 〜 は「〜を見たとき（時）」を表す分詞構文です。knew の後ろには接続詞 that が省略されており、さらに目的格の関係代名詞 that が the quality and skill を修飾しています。'
+      },
+      {
+        id: 'trans-L8-2',
+        lesson: 'Lesson 8',
+        label: 'L8-2)',
+        en: 'Hearing from UNESCO about a village where people had continued silk weaving, he took a trip to the village.',
+        ja: '人々が絹織物を続けていた村についてユネスコから話を聞き、彼はその村へ旅に出た。',
+        explanation: '【構文ポイント】文頭の Hearing 〜 は理由や時を表す分詞構文（「〜と聞いて」）。a village を関係副詞 where が修飾し、その中では過去のある時点（旅に出たこと）より前から続いていたことを表す過去完了形（had continued）が使われています。take a trip to A「Aへ旅行する」。'
+      },
+      {
+        id: 'trans-L8-3',
+        lesson: 'Lesson 8',
+        label: 'L8-3)',
+        en: 'Being new to Cambodia, he could not speak the language well.',
+        ja: 'カンボジアに来たばかりで不慣れだったため、彼は現地の言葉をうまく話すことができなかった。',
+        explanation: '【構文ポイント】文頭の Being new to Cambodia は理由を表す分詞構文（＝ As he was new to Cambodia）「カンボジアに不慣れだったので」を表します。be new to A「Aに不慣れである、Aが初めてである」。'
+      },
+      {
+        id: 'trans-L8-4',
+        lesson: 'Lesson 8',
+        label: 'L8-4)',
+        en: 'During his research, Morimoto found that all of the materials necessary to make Khmer silk once existed in the Cambodian villages.',
+        ja: '調査をする中で、森本はクメール絹織物を作るのに必要なすべての材料がかつてカンボジアの村々に存在していたことを発見した。',
+        explanation: '【構文ポイント】形容詞句 necessary to make Khmer silk が直前の名詞 all of the materials を後ろから修飾しています（which were necessary 〜 の関係代名詞＋be動詞の省略）。'
+      },
+      {
+        id: 'trans-L8-5',
+        lesson: 'Lesson 8',
+        label: 'L8-5)',
+        en: 'Morimoto never pushed any of his staff to do anything.',
+        ja: '森本はスタッフの誰に対しても、何かをするよう強制することは決してなかった。',
+        explanation: '【構文ポイント】「push A to do（Aに〜するよう促す・強制する）」と否定語 never ＋ any 〜（決して〜ない）が組み合わさった表現です。'
+      },
+      {
+        id: 'trans-L8-6',
+        lesson: 'Lesson 8',
+        label: 'L8-6)',
+        en: 'In the future, if Cambodian people want to buy their traditional textiles, but there is no one to produce them, it will be very sad.',
+        ja: '将来、もしカンボジアの人々が自分たちの伝統的な織物を買いたいと思っても、それらを生産する人が誰もいなければ、それはとても悲しいことだろう。',
+        explanation: '【構文ポイント】条件を表す if 節の中で want to buy と there is no one 〜 が but で結ばれています。to produce them は直前の no one を修飾する不定詞の形容詞的用法（「それらを生産する人」）です。'
+      }
+    ];
+
+    /**
+     * 新出単語データ（Lesson 7: 36語 / Lesson 8: 65語）
+     */
+    const VOCAB_DATA = [
+      // Lesson 7 (36)
+      { id: 'vocab-L7-01', lesson: 'Lesson 7', en: 'creamy', ja: 'クリームのような、なめらかでコクのある' },
+      { id: 'vocab-L7-02', lesson: 'Lesson 7', en: 'unfamiliar', ja: '見慣れない、よく知らない' },
+      { id: 'vocab-L7-03', lesson: 'Lesson 7', en: 'spiky', ja: 'とがった、先がとがっている' },
+      { id: 'vocab-L7-04', lesson: 'Lesson 7', en: 'psychologist', ja: '心理学者' },
+      { id: 'vocab-L7-05', lesson: 'Lesson 7', en: 'made-up', ja: '作り上げられた、架空の' },
+      { id: 'vocab-L7-06', lesson: 'Lesson 7', en: 'curvy', ja: '曲線的な、丸みを帯びた' },
+      { id: 'vocab-L7-07', lesson: 'Lesson 7', en: 'link', ja: 'つながり、関連' },
+      { id: 'vocab-L7-08', lesson: 'Lesson 7', en: 'curved', ja: '曲がった、曲線状の' },
+      { id: 'vocab-L7-09', lesson: 'Lesson 7', en: 'cocoa', ja: 'ココア（の粉）' },
+      { id: 'vocab-L7-10', lesson: 'Lesson 7', en: 'figure', ja: '図、図表' },
+      { id: 'vocab-L7-11', lesson: 'Lesson 7', en: 'carbonated', ja: '炭酸を含んだ、炭酸入りの' },
+      { id: 'vocab-L7-12', lesson: 'Lesson 7', en: 'expect', ja: '予期する、予想する' },
+      { id: 'vocab-L7-13', lesson: 'Lesson 7', en: 'match A with B', ja: 'AをBと合わせる、調和させる' },
+      { id: 'vocab-L7-14', lesson: 'Lesson 7', en: 'in other words', ja: '言い換えれば、つまり' },
+      { id: 'vocab-L7-15', lesson: 'Lesson 7', en: 'be similar to A', ja: 'Aに似ている' },
+      { id: 'vocab-L7-16', lesson: 'Lesson 7', en: 'cracker', ja: 'クラッカー' },
+      { id: 'vocab-L7-17', lesson: 'Lesson 7', en: 'occur', ja: '起こる、生じる' },
+      { id: 'vocab-L7-18', lesson: 'Lesson 7', en: 'go (well) with A', ja: 'Aと（よく）合う、調和する' },
+      { id: 'vocab-L7-19', lesson: 'Lesson 7', en: 'smooth', ja: 'なめらかな、口当たりのよい' },
+      { id: 'vocab-L7-20', lesson: 'Lesson 7', en: 'be going on', ja: '起こっている、進行中である' },
+      { id: 'vocab-L7-21', lesson: 'Lesson 7', en: 'have to do with A (= deal with A)', ja: 'Aと関係がある' },
+      { id: 'vocab-L7-22', lesson: 'Lesson 7', en: 'in question', ja: '問題となっている、話題の' },
+      { id: 'vocab-L7-23', lesson: 'Lesson 7', en: 'be likely to do', ja: '～しそうである、～する可能性が高い' },
+      { id: 'vocab-L7-24', lesson: 'Lesson 7', en: 'likely', ja: 'ありそうな、～しそうな' },
+      { id: 'vocab-L7-25', lesson: 'Lesson 7', en: 'by [in] contrast', ja: '対照的に、それとは反対に' },
+      { id: 'vocab-L7-26', lesson: 'Lesson 7', en: 'contrast', ja: '対比、対照、違い' },
+      { id: 'vocab-L7-27', lesson: 'Lesson 7', en: 'distinct', ja: '明確に異なる、別個の' },
+      { id: 'vocab-L7-28', lesson: 'Lesson 7', en: 'burst', ja: '爆発、破裂、急激な放出' },
+      { id: 'vocab-L7-29', lesson: 'Lesson 7', en: 'get a picture (of A)', ja: '（Aの）状況・全体像をつかむ、理解する' },
+      { id: 'vocab-L7-30', lesson: 'Lesson 7', en: 'wave', ja: '波、音波' },
+      { id: 'vocab-L7-31', lesson: 'Lesson 7', en: 'recording', ja: '録音、記録' },
+      { id: 'vocab-L7-32', lesson: 'Lesson 7', en: 'Note (that) ...', ja: '～に注意してください、～に留意する' },
+      { id: 'vocab-L7-33', lesson: 'Lesson 7', en: 'flow', ja: '流れ' },
+      { id: 'vocab-L7-34', lesson: 'Lesson 7', en: 'tongue', ja: '舌' },
+      { id: 'vocab-L7-35', lesson: 'Lesson 7', en: 'explode', ja: '爆発する、破裂する' },
+      { id: 'vocab-L7-36', lesson: 'Lesson 7', en: 'naturally', ja: '当然ながら、自然に' },
+
+      // Lesson 8 (63)
+      { id: 'vocab-L8-01', lesson: 'Lesson 8', en: 'Khmer', ja: 'クメール（人・言語・文化）の' },
+      { id: 'vocab-L8-02', lesson: 'Lesson 8', en: 'silk', ja: '絹、シルク' },
+      { id: 'vocab-L8-03', lesson: 'Lesson 8', en: 'Cambodia', ja: 'カンボジア' },
+      { id: 'vocab-L8-04', lesson: 'Lesson 8', en: 'pattern', ja: '模様、柄、パターン' },
+      { id: 'vocab-L8-05', lesson: 'Lesson 8', en: 'uniqueness', ja: '独自性、唯一無二であること' },
+      { id: 'vocab-L8-06', lesson: 'Lesson 8', en: 'technique', ja: '技術、技法' },
+      { id: 'vocab-L8-07', lesson: 'Lesson 8', en: 'tightly', ja: 'しっかりと、きつく' },
+      { id: 'vocab-L8-08', lesson: 'Lesson 8', en: 'thread', ja: '糸' },
+      { id: 'vocab-L8-09', lesson: 'Lesson 8', en: 'weave', ja: '織る' },
+      { id: 'vocab-L8-10', lesson: 'Lesson 8', en: 'weave A into B', ja: 'AをBに織り込む' },
+      { id: 'vocab-L8-11', lesson: 'Lesson 8', en: 'undyed', ja: '染められていない、無染色の' },
+      { id: 'vocab-L8-12', lesson: 'Lesson 8', en: 'by hand', ja: '手作業で、手で' },
+      { id: 'vocab-L8-13', lesson: 'Lesson 8', en: 'complicated', ja: '複雑な、入り組んだ' },
+      { id: 'vocab-L8-14', lesson: 'Lesson 8', en: 'silkworm', ja: '蚕（カイコ）' },
+      { id: 'vocab-L8-15', lesson: 'Lesson 8', en: 'dye', ja: '染料' },
+      { id: 'vocab-L8-16', lesson: 'Lesson 8', en: 'native to A', ja: 'A原産の、A固有の' },
+      { id: 'vocab-L8-17', lesson: 'Lesson 8', en: 'region', ja: '地域、地方' },
+      { id: 'vocab-L8-18', lesson: 'Lesson 8', en: 'master', ja: '名人、達人、熟練者' },
+      { id: 'vocab-L8-19', lesson: 'Lesson 8', en: 'refugee', ja: '難民' },
+      { id: 'vocab-L8-20', lesson: 'Lesson 8', en: 'hand-weaving', ja: '手織り' },
+      { id: 'vocab-L8-21', lesson: 'Lesson 8', en: 'masterpiece', ja: '傑作、名作' },
+      { id: 'vocab-L8-22', lesson: 'Lesson 8', en: 'magnificent', ja: '壮大な、見事な、素晴らしい' },
+      { id: 'vocab-L8-23', lesson: 'Lesson 8', en: 'production', ja: '生産、製造' },
+      { id: 'vocab-L8-24', lesson: 'Lesson 8', en: 'civil', ja: '市民の、国内の（例: civil war 内戦）' },
+      { id: 'vocab-L8-25', lesson: 'Lesson 8', en: 'Cambodian', ja: 'カンボジアの、カンボジア人の' },
+      { id: 'vocab-L8-26', lesson: 'Lesson 8', en: 'passionate', ja: '情熱的な、熱心な' },
+      { id: 'vocab-L8-27', lesson: 'Lesson 8', en: 'once again', ja: 'もう一度、再び' },
+      { id: 'vocab-L8-28', lesson: 'Lesson 8', en: 'take a trip to A (= travel to A)', ja: 'Aへ旅行する' },
+      { id: 'vocab-L8-29', lesson: 'Lesson 8', en: 'weaver', ja: '織り手、織物職人' },
+      { id: 'vocab-L8-30', lesson: 'Lesson 8', en: 'Om Chia', ja: 'オム・チア（クメール伝統絹織物の達人）' },
+      { id: 'vocab-L8-31', lesson: 'Lesson 8', en: 'outsider', ja: 'よそ者、部外者' },
+      { id: 'vocab-L8-32', lesson: 'Lesson 8', en: 'motivation', ja: '動機、意欲' },
+      { id: 'vocab-L8-33', lesson: 'Lesson 8', en: 'instead of A', ja: 'Aの代わりに' },
+      { id: 'vocab-L8-34', lesson: 'Lesson 8', en: 'date back to A (= date from A)', ja: 'Aにさかのぼる、Aの時代に由来する' },
+      { id: 'vocab-L8-35', lesson: 'Lesson 8', en: 'figure out A / figure A out', ja: 'Aを理解する、解明する' },
+      { id: 'vocab-L8-36', lesson: 'Lesson 8', en: 'be new to A', ja: 'Aに不慣れである、Aが初めてである' },
+      { id: 'vocab-L8-37', lesson: 'Lesson 8', en: 'officially', ja: '公式に、正式に' },
+      { id: 'vocab-L8-38', lesson: 'Lesson 8', en: 'status', ja: '状態、状況、地位' },
+      { id: 'vocab-L8-39', lesson: 'Lesson 8', en: 'exist', ja: '存在する' },
+      { id: 'vocab-L8-40', lesson: 'Lesson 8', en: 'used to do', ja: '以前はよく～したものだ、かつて～だった' },
+      { id: 'vocab-L8-41', lesson: 'Lesson 8', en: 'indigo', ja: 'インディゴ、藍（あい）' },
+      { id: 'vocab-L8-42', lesson: 'Lesson 8', en: 'lac insect', ja: 'ラックカイガラムシ' },
+      { id: 'vocab-L8-43', lesson: 'Lesson 8', en: 'insect', ja: '昆虫、虫' },
+      { id: 'vocab-L8-44', lesson: 'Lesson 8', en: 'bring back A / bring A back', ja: 'Aを思い出させる、よみがえらせる' },
+      { id: 'vocab-L8-45', lesson: 'Lesson 8', en: 'rebuild', ja: '再建する、立て直す' },
+      { id: 'vocab-L8-46', lesson: 'Lesson 8', en: 'Institute of Khmer Traditional Textiles (IKTT)', ja: 'クメール伝統織物研究所' },
+      { id: 'vocab-L8-47', lesson: 'Lesson 8', en: 'institute', ja: '研究所、機関、協会' },
+      { id: 'vocab-L8-48', lesson: 'Lesson 8', en: 'over time', ja: '時がたつにつれて、次第に' },
+      { id: 'vocab-L8-49', lesson: 'Lesson 8', en: 'lively', ja: '生き生きとした、活気のある' },
+      { id: 'vocab-L8-50', lesson: 'Lesson 8', en: 'push A to do', ja: 'Aに～するよう促す、後押しする' },
+      { id: 'vocab-L8-51', lesson: 'Lesson 8', en: 'make sure ...', ja: '～を確かめる、必ず～するようにする' },
+      { id: 'vocab-L8-52', lesson: 'Lesson 8', en: 'take part in A', ja: 'Aに参加する' },
+      { id: 'vocab-L8-53', lesson: 'Lesson 8', en: 'villager', ja: '村人、住民' },
+      { id: 'vocab-L8-54', lesson: 'Lesson 8', en: 'care for A', ja: 'Aの世話をする、Aを大切にする' },
+      { id: 'vocab-L8-55', lesson: 'Lesson 8', en: 'concentrate on A', ja: 'Aに集中する' },
+      { id: 'vocab-L8-56', lesson: 'Lesson 8', en: 'attachment', ja: '愛着、結びつき' },
+      { id: 'vocab-L8-57', lesson: 'Lesson 8', en: 'spirit', ja: '精神、心、魂' },
+      { id: 'vocab-L8-58', lesson: 'Lesson 8', en: 'salary', ja: '給料、給与' },
+      { id: 'vocab-L8-59', lesson: 'Lesson 8', en: 'revive', ja: '復活させる、再生させる' },
+      { id: 'vocab-L8-60', lesson: 'Lesson 8', en: 'connection', ja: 'つながり、関係' },
+      { id: 'vocab-L8-61', lesson: 'Lesson 8', en: 'identity', ja: 'アイデンティティ、独自性、自己同一性' },
+      { id: 'vocab-L8-62', lesson: 'Lesson 8', en: 'highly', ja: '非常に、大いに' },
+      { id: 'vocab-L8-63', lesson: 'Lesson 8', en: 'value', ja: '重んじる、高く評価する' },
+      { id: 'vocab-L8-64', lesson: 'Lesson 8', en: 'sadly', ja: '悲しいことに、残念ながら' },
+      { id: 'vocab-L8-65', lesson: 'Lesson 8', en: 'pursue', ja: '追求する、追い求める' }
+    ];
+
+    /**
+     * 教科書のTRY 1～4 データ（Lesson 7 & Lesson 8）
+     */
+    const TRY_DATA = [
+      {
+        lesson: 'Lesson 7',
+        sections: [
+          {
+            tryName: 'TRY 1',
+            rows: [
+              { id: 'try-L7-1-1', q: '①', a: 'f', explanation: '教科書の本文構成・要約の順序に対応する選択肢です。' },
+              { id: 'try-L7-1-2', q: '②', a: 'b', explanation: '教科書の本文構成・要約の順序に対応する選択肢です。' },
+              { id: 'try-L7-1-3', q: '③', a: 'd', explanation: '教科書の本文構成・要約の順序に対応する選択肢です。' },
+              { id: 'try-L7-1-4', q: '④', a: 'a', explanation: '教科書の本文構成・要約の順序に対応する選択肢です。' },
+              { id: 'try-L7-1-5', q: '⑤', a: 'e', explanation: '教科書の本文構成・要約の順序に対応する選択肢です。' },
+              { id: 'try-L7-1-6', q: '⑥', a: 'c', explanation: '教科書の本文構成・要約の順序に対応する選択肢です。' }
+            ]
+          },
+          {
+            tryName: 'TRY 2',
+            rows: [
+              { id: 'try-L7-2-1', q: '1', a: 'B', explanation: '音象徴（bouba/kiki効果）の実験に関する設問の解答です。' },
+              { id: 'try-L7-2-2', q: '2', a: 'M', explanation: '音象徴と食品名（アイスクリーム・クラッカー等）の関連に関する設問の解答です。' },
+              { id: 'try-L7-2-3', q: '3', a: 'N', explanation: '五感のつながりと音の特徴に関する設問の解答です。' }
+            ]
+          },
+          {
+            tryName: 'TRY 3',
+            rows: [
+              { id: 'try-L7-3-1', q: '1', a: 'F', explanation: '本文の内容と一致しないため False（F）となります。' },
+              { id: 'try-L7-3-2', q: '2', a: 'F', explanation: '本文の内容と一致しないため False（F）となります。' },
+              { id: 'try-L7-3-3', q: '3', a: 'T', explanation: '本文の内容と一致するため True（T）となります。' },
+              { id: 'try-L7-3-4', q: '4', a: 'T', explanation: '本文の内容と一致するため True（T）となります。' },
+              { id: 'try-L7-3-5', q: '5', a: 'T', explanation: '本文の内容と一致するため True（T）となります。' },
+              { id: 'try-L7-3-6', q: '6', a: 'T', explanation: '本文の内容と一致するため True（T）となります。' },
+              { id: 'try-L7-3-7', q: '7', a: 'T', explanation: '本文の内容と一致するため True（T）となります。' },
+              { id: 'try-L7-3-8', q: '8', a: 'F', explanation: '本文の内容と一致しないため False（F）となります。' }
+            ]
+          },
+          {
+            tryName: 'TRY 4',
+            rows: [
+              { id: 'try-L7-4-1', q: '1', a: 'FACT', explanation: '実験や研究で示された客観的な事実（FACT）を表す記述です。' },
+              { id: 'try-L7-4-2', q: '2', a: 'FACT', explanation: '実験や研究で示された客観的な事実（FACT）を表す記述です。' },
+              { id: 'try-L7-4-3', q: '3', a: 'OPINION', explanation: '筆者の推測や意見（OPINION）を表す記述です。' },
+              { id: 'try-L7-4-4', q: '4', a: 'OPINION', explanation: '筆者の推測や意見（OPINION）を表す記述です。' }
+            ]
+          }
+        ]
+      },
+      {
+        lesson: 'Lesson 8',
+        sections: [
+          {
+            tryName: 'TRY 1',
+            rows: [
+              { id: 'try-L8-1-1', q: '①', a: 'b', explanation: 'クメール伝統絹織物と森本喜久男氏の活動の流れに対応する選択肢です。' },
+              { id: 'try-L8-1-2', q: '②', a: 'd', explanation: 'クメール伝統絹織物と森本喜久男氏の活動の流れに対応する選択肢です。' },
+              { id: 'try-L8-1-3', q: '③', a: 'a', explanation: 'クメール伝統絹織物と森本喜久男氏の活動の流れに対応する選択肢です。' },
+              { id: 'try-L8-1-4', q: '④', a: 'c', explanation: 'クメール伝統絹織物と森本喜久男氏の活動の流れに対応する選択肢です。' },
+              { id: 'try-L8-1-5', q: '⑤', a: 'e', explanation: 'クメール伝統絹織物と森本喜久男氏の活動の流れに対応する選択肢です。' },
+              { id: 'try-L8-1-6', q: '⑥', a: 'f', explanation: 'クメール伝統絹織物と森本喜久男氏の活動の流れに対応する選択肢です。' }
+            ]
+          },
+          {
+            tryName: 'TRY 2',
+            rows: [
+              { id: 'try-L8-2-1', q: '1', a: 'B', explanation: 'クメール絹織物の特徴・歴史に関する設問の解答です。' },
+              { id: 'try-L8-2-2', q: '2', a: 'M', explanation: '森本氏の調査とIKTT設立に関する設問の解答です。' },
+              { id: 'try-L8-2-3', q: '3', a: 'N', explanation: '伝統技術の継承と未来への思いに関する設問の解答です。' }
+            ]
+          },
+          {
+            tryName: 'TRY 3',
+            rows: [
+              { id: 'try-L8-3-1', q: '該当記号', a: 'a, c, h', explanation: '本文の内容と合致する記述は a, c, h の3つです。' }
+            ]
+          },
+          {
+            tryName: 'TRY 4',
+            rows: [
+              { id: 'try-L8-4-1', q: '1', a: 'FACT', explanation: '本文中で述べられている歴史的・客観的な事実（FACT）です。' },
+              { id: 'try-L8-4-2', q: '2', a: 'OPINION', explanation: '人物の考えや意見（OPINION）を表す記述です。' },
+              { id: 'try-L8-4-3', q: '3', a: 'FACT', explanation: '本文中で述べられている客観的な事実（FACT）です。' },
+              { id: 'try-L8-4-4', q: '4', a: 'OPINION', explanation: '人物の考えや意見（OPINION）を表す記述です。' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. 状態管理 & localStorage 永続化
+    // =========================================================================
+    const STORAGE_KEY = 'comm_eng_1_term2_study_v1';
+
+    const defaultState = {
+      mistakes: [], // 間違えた・苦手登録されたアイテムIDの配列
+      stats: {
+        solved: 0,
+        correct: 0
+      }
+    };
+
+    let appState = loadState();
+
+    // UI上の現在ビュー・フィルター状態
+    const uiState = {
+      activeTab: 'home', // 'home' | 'dict' | 'try' | 'trans' | 'vocab' | 'mistakes'
+      // 辞書引き
+      dictMode: 'quiz', // 'quiz' | 'table'
+      dictLessonFilter: 'ALL', // 'ALL' | 'Lesson 7' | 'Lesson 8'
+      dictGroupFilter: 'ALL',
+      dictTableHideAnswers: false,
+      dictRevealedCells: {}, // 個別表示用
+      dictQuizIndex: 0,
+      dictQuizOrder: [],
+      dictQuizShuffle: false,
+      dictCurrentSubmitted: false,
+      dictCurrentResult: null,
+      dictUserInputs: [],
+      // TRY
+      tryLessonFilter: 'ALL',
+      // 本文和訳
+      transMode: 'quiz', // 'quiz' | 'table'
+      transLessonFilter: 'ALL', // 'ALL' | 'Lesson 7' | 'Lesson 8'
+      transQuizIndex: 0,
+      transCurrentSubmitted: false,
+      transUserInput: '',
+      // 単語
+      vocabMode: 'quiz', // 'quiz' | 'table'
+      vocabLessonFilter: 'ALL',
+      vocabQuizIndex: 0,
+      vocabQuizOrder: [],
+      vocabQuizShuffle: false,
+      vocabCurrentSubmitted: false,
+      vocabCurrentResult: null,
+      vocabUserInput: '',
+      vocabHideMode: 'none', // 'none' | 'en' | 'ja'
+      vocabRevealedCells: {},
+      // 間違えた問題コーナー
+      mistakeCatFilter: 'ALL', // 'ALL' | 'dict' | 'try' | 'trans' | 'vocab'
+      mistakePracticeActive: false,
+      mistakePracticeShuffle: false,
+      mistakePracticeList: [],
+      mistakePracticeIndex: 0,
+      mistakePracticeSubmitted: false,
+      mistakePracticeResult: null,
+      mistakePracticeInputs: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        return {
+          mistakes: Array.isArray(parsed.mistakes) ? parsed.mistakes : [],
+          stats: parsed.stats || { solved: 0, correct: 0 }
+        };
+      } catch (e) {
+        console.error('Failed to load state:', e);
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        updateMistakeBadge();
+      } catch (e) {
+        console.error('Failed to save state:', e);
+        showToast('データの保存に失敗しました。ストレージ容量を確認してください。', 'error');
+      }
+    }
+
+    function isMistake(id) {
+      return appState.mistakes.includes(id);
+    }
+
+    function addMistake(id, silent = false) {
+      if (!appState.mistakes.includes(id)) {
+        appState.mistakes.push(id);
+        saveState();
+        if (!silent) {
+          showToast('「間違えた問題」に追加しました', 'warn');
+        }
+      }
+    }
+
+    function removeMistake(id, silent = false) {
+      const idx = appState.mistakes.indexOf(id);
+      if (idx !== -1) {
+        appState.mistakes.splice(idx, 1);
+        saveState();
+        if (!silent) {
+          showToast('「間違えた問題」から解除しました', 'success');
+        }
+      }
+    }
+
+    function toggleMistake(id) {
+      if (isMistake(id)) {
+        removeMistake(id);
+      } else {
+        addMistake(id);
+      }
+      render();
+    }
+
+    function updateMistakeBadge() {
+      const badge = document.getElementById('mistake-badge');
+      if (badge) {
+        badge.textContent = appState.mistakes.length;
+      }
+    }
+
+    // =========================================================================
+    // 4. ホーム画面セクション
+    // =========================================================================
+
+    function getTotalCounts() {
+      let dictTotal = 0;
+      DICT_GROUPS.forEach(g => { dictTotal += g.items.length; });
+      let tryTotal = 0;
+      TRY_DATA.forEach(l => l.sections.forEach(s => { tryTotal += s.rows.length; }));
+      const transTotal = TEXT_TRANS_DATA.length;
+      const vocabTotal = VOCAB_DATA.length;
+      return {
+        dict: dictTotal,
+        try: tryTotal,
+        trans: transTotal,
+        vocab: vocabTotal,
+        all: dictTotal + tryTotal + transTotal + vocabTotal
+      };
+    }
+
+    function getMistakeCountByCategory(cat) {
+      let count = 0;
+      for (const id of appState.mistakes) {
+        const obj = getItemById(id);
+        if (obj && obj.category === cat) count += 1;
+      }
+      return count;
+    }
+
+    function renderHomeSection() {
+      const totals = getTotalCounts();
+      const mistakeCount = appState.mistakes.length;
+      const accuracy = appState.stats.solved > 0
+        ? Math.round((appState.stats.correct / appState.stats.solved) * 100)
+        : 0;
+
+      const categories = [
+        {
+          key: 'dict',
+          title: '辞書引きプリント',
+          subtitle: 'Lesson 7・8 全15テーマ（穴埋め・和訳・書き換え）',
+          total: totals.dict,
+          mistakes: getMistakeCountByCategory('dict'),
+          color: 'indigo',
+          badge: '文法・語法'
+        },
+        {
+          key: 'try',
+          title: '教科書のTRY 1～4',
+          subtitle: 'Lesson 7・8 ノート学習の答え合わせ＆要復習チェック',
+          total: totals.try,
+          mistakes: getMistakeCountByCategory('try'),
+          color: 'sky',
+          badge: '教科書問題'
+        },
+        {
+          key: 'trans',
+          title: '本文和訳',
+          subtitle: 'Lesson 7・8 重要英文 全14文（全文記述＆構文解説）',
+          total: totals.trans,
+          mistakes: getMistakeCountByCategory('trans'),
+          color: 'emerald',
+          badge: '読解・和訳'
+        },
+        {
+          key: 'vocab',
+          title: '新出単語・熟語',
+          subtitle: 'Lesson 7 (36語) ・ Lesson 8 (65語) スペル完全一致演習',
+          total: totals.vocab,
+          mistakes: getMistakeCountByCategory('vocab'),
+          color: 'amber',
+          badge: '語彙・スペル'
+        }
+      ];
+
+      return `
+        <div class="space-y-6">
+          <!-- ウェルカム＆総合ステータスバナー -->
+          <div class="bg-gradient-to-br from-indigo-600 via-indigo-700 to-slate-900 text-white p-5 sm:p-7 rounded-3xl shadow-md">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+              <div class="space-y-1.5">
+                <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-indigo-100 text-xs font-bold tracking-wide">
+                  高1 コミュニケーション英語Ⅰ 2学期期末対策
+                </span>
+                <h2 class="text-xl sm:text-2xl font-bold leading-snug">
+                  期末テスト合格に向けて演習を始めよう！
+                </h2>
+                <p class="text-xs sm:text-sm text-indigo-100 leading-relaxed max-w-xl">
+                  辞書引き・TRY・本文和訳・単語の全範囲を網羅。間違えた問題は自動で復習コーナーに集約されます。
+                </p>
+              </div>
+
+              <!-- 学習サマリーカード -->
+              <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
+                <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl p-3 text-center">
+                  <div class="text-xs text-indigo-200 font-medium">累計演習</div>
+                  <div class="text-lg sm:text-2xl font-bold mt-0.5">${appState.stats.solved}<span class="text-xs font-normal ml-0.5">問</span></div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl p-3 text-center">
+                  <div class="text-xs text-indigo-200 font-medium">正答率</div>
+                  <div class="text-lg sm:text-2xl font-bold mt-0.5">${accuracy}<span class="text-xs font-normal ml-0.5">%</span></div>
+                </div>
+                <div class="bg-rose-500/30 backdrop-blur-xs border border-rose-300/30 rounded-2xl p-3 text-center">
+                  <div class="text-xs text-rose-100 font-medium">要復習</div>
+                  <div class="text-lg sm:text-2xl font-bold mt-0.5 text-white">${mistakeCount}<span class="text-xs font-normal ml-0.5">問</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- クイックアクションボタン -->
+            <div class="mt-5 pt-5 border-t border-white/15 flex flex-wrap items-center gap-3">
+              <button type="button" onclick="launchRandomDict()" class="px-4 py-2.5 rounded-xl bg-white text-indigo-700 hover:bg-indigo-50 text-xs sm:text-sm font-bold shadow-xs transition flex items-center gap-1.5">
+                <span>🎲 辞書引きランダムテストに挑戦</span>
+              </button>
+              <button type="button" onclick="launchRandomVocab()" class="px-4 py-2.5 rounded-xl bg-indigo-500/40 hover:bg-indigo-500/60 border border-white/25 text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5">
+                <span>🎲 単語ランダムテストに挑戦</span>
+              </button>
+              <button type="button" onclick="switchTab('mistakes')" class="px-4 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs sm:text-sm font-bold shadow-xs transition flex items-center gap-1.5 ml-auto">
+                <span>★ 間違えた問題を復習する (${mistakeCount}件)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4つの学習コーナー一覧カード -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">学習メニュー（全${totals.all}項目収録）</h3>
+              <span class="text-xs text-slate-500">学習したい分野を選択してください</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${categories.map(cat => {
+                const masteredApprox = Math.max(0, cat.total - cat.mistakes);
+                const clearRate = cat.total > 0 ? Math.round((masteredApprox / cat.total) * 100) : 100;
+                return `
+                  <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs hover:border-indigo-300 transition flex flex-col justify-between gap-4">
+                    <div>
+                      <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-bold">${cat.badge}</span>
+                        <span class="text-xs font-semibold ${cat.mistakes > 0 ? 'text-rose-600' : 'text-emerald-600'}">
+                          ${cat.mistakes > 0 ? `要復習: ${cat.mistakes}問` : '要復習なし'}
+                        </span>
+                      </div>
+                      <h4 class="text-base sm:text-lg font-bold text-slate-900">${cat.title}</h4>
+                      <p class="text-xs text-slate-500 mt-1 leading-relaxed">${cat.subtitle}</p>
+                    </div>
+
+                    <div class="space-y-3">
+                      <!-- 進捗バー（未登録率＝クリア目安） -->
+                      <div>
+                        <div class="flex justify-between text-xs font-semibold text-slate-500 mb-1">
+                          <span>全${cat.total}問</span>
+                          <span>クリア状況 ${clearRate}%</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                          <div class="h-full bg-indigo-600 rounded-full transition-all" style="width: ${clearRate}%"></div>
+                        </div>
+                      </div>
+
+                      <div class="flex items-center gap-2">
+                        <button type="button" onclick="openCategoryDirect('${cat.key}', 'quiz')" class="flex-1 py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition text-center">
+                          ${cat.key === 'try' ? '解答表を開く' : '演習スタート'}
+                        </button>
+                        ${cat.key !== 'try' ? `
+                          <button type="button" onclick="openCategoryDirect('${cat.key}', 'table')" class="py-2.5 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition">
+                            一覧表
+                          </button>
+                        ` : ''}
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- テスト直前チェックリスト -->
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-3">テスト範囲・出題形式ガイド</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
+                <div class="font-bold text-slate-800">Lesson 7 範囲</div>
+                <p>・辞書引き 1)〜8)：an/the other、多義語 figure・sharp、関係副詞、seem to do</p>
+                <p>・教科書 TRY 1〜4、本文和訳 1)〜6)（全8文）、新出単語 36語</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-1">
+                <div class="font-bold text-slate-800">Lesson 8 範囲</div>
+                <p>・辞書引き 9)〜15)：native、population、trip、date、feeling、if、分詞構文・動名詞</p>
+                <p>・教科書 TRY 1〜4、本文和訳 L8-1)〜6)（全6文）、新出単語 65語</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openCategoryDirect(tabKey, mode) {
+      if (tabKey === 'dict') {
+        uiState.dictMode = mode;
+      } else if (tabKey === 'trans') {
+        uiState.transMode = mode;
+      } else if (tabKey === 'vocab') {
+        uiState.vocabMode = mode;
+      }
+      switchTab(tabKey);
+    }
+
+    function launchRandomDict() {
+      uiState.dictMode = 'quiz';
+      uiState.dictLessonFilter = 'ALL';
+      uiState.dictGroupFilter = 'ALL';
+      uiState.dictQuizShuffle = true;
+      resetDictQuizOrder();
+      switchTab('dict');
+    }
+
+    function launchRandomVocab() {
+      uiState.vocabMode = 'quiz';
+      uiState.vocabLessonFilter = 'ALL';
+      uiState.vocabQuizShuffle = true;
+      resetVocabQuizOrder();
+      switchTab('vocab');
+    }
+
+    // =========================================================================
+    // 5. 辞書引きセクションロジック & レンダリング
+    // =========================================================================
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      let bgClass = 'bg-slate-800 text-white';
+      if (type === 'success') bgClass = 'bg-emerald-600 text-white';
+      if (type === 'warn') bgClass = 'bg-rose-600 text-white';
+      if (type === 'error') bgClass = 'bg-red-700 text-white';
+
+      el.className = `${bgClass} px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium transition-opacity duration-300 pointer-events-auto flex items-center justify-between`;
+      el.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 2400);
+    }
+
+    // 配列シャッフル
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // 完全一致判定用正規化（前後の空白・全角スペースのみトリム。大文字小文字やスペルは厳密一致）
+    function normalizeStrict(str) {
+      return String(str || '').replace(/^[\s\u3000]+|[\s\u3000]+$/g, '');
+    }
+
+    // 全アイテム検索マップ構築
+    function getItemById(id) {
+      // 辞書引き
+      for (const grp of DICT_GROUPS) {
+        for (const item of grp.items) {
+          if (item.id === id) {
+            return { category: 'dict', categoryLabel: '辞書引き', lesson: grp.lesson, groupTitle: grp.title, data: item };
+          }
+        }
+      }
+      // TRY
+      for (const lessonObj of TRY_DATA) {
+        for (const sec of lessonObj.sections) {
+          for (const row of sec.rows) {
+            if (row.id === id) {
+              return { category: 'try', categoryLabel: '教科書のTRY', lesson: lessonObj.lesson, tryName: sec.tryName, data: row };
+            }
+          }
+        }
+      }
+      // 本文和訳
+      for (const item of TEXT_TRANS_DATA) {
+        if (item.id === id) {
+          return { category: 'trans', categoryLabel: '本文和訳', lesson: item.lesson, data: item };
+        }
+      }
+      // 単語
+      for (const item of VOCAB_DATA) {
+        if (item.id === id) {
+          return { category: 'vocab', categoryLabel: '単語', lesson: item.lesson, data: item };
+        }
+      }
+      return null;
+    }
+
+    // =========================================================================
+    // 4. 辞書引きセクションロジック & レンダリング
+    // =========================================================================
+
+    function getFilteredDictItems() {
+      const items = [];
+      for (const grp of DICT_GROUPS) {
+        if (uiState.dictLessonFilter !== 'ALL' && grp.lesson !== uiState.dictLessonFilter) continue;
+        if (uiState.dictGroupFilter !== 'ALL' && grp.id !== uiState.dictGroupFilter) continue;
+        for (const item of grp.items) {
+          items.push({ ...item, lesson: grp.lesson, groupTitle: grp.title, groupId: grp.id });
+        }
+      }
+      return items;
+    }
+
+    function resetDictQuizOrder() {
+      const items = getFilteredDictItems();
+      const indices = items.map((_, i) => i);
+      uiState.dictQuizOrder = uiState.dictQuizShuffle ? shuffleArray(indices) : indices;
+      uiState.dictQuizIndex = 0;
+      resetDictQuestionState();
+    }
+
+    function resetDictQuestionState() {
+      uiState.dictCurrentSubmitted = false;
+      uiState.dictCurrentResult = null;
+      uiState.dictUserInputs = [];
+    }
+
+    function renderDictSection() {
+      const availableGroups = DICT_GROUPS.filter(g => uiState.dictLessonFilter === 'ALL' || g.lesson === uiState.dictLessonFilter);
+      if (uiState.dictGroupFilter !== 'ALL' && !availableGroups.some(g => g.id === uiState.dictGroupFilter)) {
+        uiState.dictGroupFilter = 'ALL';
+      }
+
+      let html = `
+        <div class="space-y-5">
+          <!-- コントロールバー -->
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-lg font-bold text-slate-900">辞書引きプリント演習</h2>
+                <p class="text-xs text-slate-500">穴埋め・言い換えは完全一致判定、和訳は記述後に自己採点します。</p>
+              </div>
+              <!-- モード切替 -->
+              <div class="inline-flex rounded-xl bg-slate-100 p-1">
+                <button type="button" onclick="setDictMode('quiz')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition ${uiState.dictMode === 'quiz' ? 'bg-white text-indigo-600 shadow-xs' : 'text-slate-600 hover:text-slate-900'}">
+                  実践演習
+                </button>
+                <button type="button" onclick="setDictMode('table')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition ${uiState.dictMode === 'table' ? 'bg-white text-indigo-600 shadow-xs' : 'text-slate-600 hover:text-slate-900'}">
+                  一覧表で暗記
+                </button>
+              </div>
+            </div>
+
+            <!-- フィルター行 -->
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+              <div class="inline-flex rounded-xl bg-slate-100 p-1">
+                ${['ALL', 'Lesson 7', 'Lesson 8'].map(l => `
+                  <button type="button" onclick="setDictLessonFilter('${l}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition ${uiState.dictLessonFilter === l ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:bg-slate-200'}">
+                    ${l === 'ALL' ? 'すべて' : l}
+                  </button>
+                `).join('')}
+              </div>
+
+              <select onchange="setDictGroupFilter(this.value)" class="rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 max-w-full">
+                <option value="ALL" ${uiState.dictGroupFilter === 'ALL' ? 'selected' : ''}>すべての文法・表現項目</option>
+                ${availableGroups.map(g => `
+                  <option value="${g.id}" ${uiState.dictGroupFilter === g.id ? 'selected' : ''}>${escapeHtml(g.lesson)} - ${escapeHtml(g.title)}</option>
+                `).join('')}
+              </select>
+
+              ${uiState.dictMode === 'quiz' ? `
+                <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 ml-auto cursor-pointer select-none">
+                  <input type="checkbox" ${uiState.dictQuizShuffle ? 'checked' : ''} onchange="toggleDictShuffle(this.checked)" class="rounded text-indigo-600 focus:ring-indigo-500" />
+                  <span>ランダム出題</span>
+                </label>
+              ` : `
+                <button type="button" onclick="toggleDictTableHide()" class="ml-auto px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${uiState.dictTableHideAnswers ? 'bg-amber-50 border-amber-300 text-amber-800' : 'bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200'}">
+                  ${uiState.dictTableHideAnswers ? '解答をすべて表示' : '解答をすべて隠す'}
+                </button>
+              `}
+            </div>
+          </div>
+      `;
+
+      if (uiState.dictMode === 'table') {
+        html += renderDictTable(availableGroups);
+      } else {
+        html += renderDictQuiz();
+      }
+
+      html += `</div>`;
+      return html;
+    }
+
+    function renderDictTable(groups) {
+      const targetGroups = uiState.dictGroupFilter === 'ALL'
+        ? groups
+        : groups.filter(g => g.id === uiState.dictGroupFilter);
+
+      return targetGroups.map(grp => `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="bg-slate-800 text-white px-4 py-2.5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-indigo-500 text-xs font-bold">${escapeHtml(grp.lesson)}</span>
+              <h3 class="font-bold text-sm sm:text-base">${escapeHtml(grp.title)}</h3>
+            </div>
+            <span class="text-xs text-slate-300">${grp.items.length}問</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500">
+                  <th class="py-2.5 px-4 w-1/2">問題</th>
+                  <th class="py-2.5 px-4 w-1/2">解答</th>
+                  <th class="py-2.5 px-3 text-center whitespace-nowrap">苦手</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-sm">
+                ${grp.items.map(item => {
+                  const marked = isMistake(item.id);
+                  const isHidden = uiState.dictTableHideAnswers && !uiState.dictRevealedCells[item.id];
+                  return `
+                    <tr class="hover:bg-slate-50/80 transition">
+                      <td class="py-3 px-4 align-top text-slate-800 leading-relaxed">
+                        ${item.instruction ? `<div class="text-xs font-semibold text-indigo-600 mb-0.5">${escapeHtml(item.instruction)}</div>` : ''}
+                        <div>${escapeHtml(item.prompt)}</div>
+                      </td>
+                      <td class="py-3 px-4 align-top">
+                        ${isHidden ? `
+                          <button type="button" onclick="revealDictCell('${item.id}')" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-600 text-xs font-semibold transition">
+                            解答を表示
+                          </button>
+                        ` : `
+                          <div class="font-semibold text-emerald-700 leading-relaxed">${escapeHtml(item.answerDisplay)}</div>
+                          ${item.explanation ? `
+                            <details class="mt-1.5">
+                              <summary class="text-xs font-semibold text-indigo-600 cursor-pointer select-none hover:underline">解説を見る</summary>
+                              <p class="mt-1 text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-200 leading-relaxed">${escapeHtml(item.explanation)}</p>
+                            </details>
+                          ` : ''}
+                        `}
+                      </td>
+                      <td class="py-3 px-3 align-top text-center">
+                        <button type="button" onclick="toggleMistake('${item.id}')" title="間違えた問題に追加/解除" class="p-2 rounded-xl border transition ${marked ? 'bg-rose-50 border-rose-300 text-rose-600' : 'bg-white border-slate-200 text-slate-400 hover:text-rose-500'}">
+                          ${marked ? '★' : '☆'}
+                        </button>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderDictQuiz() {
+      const items = getFilteredDictItems();
+      if (items.length === 0) {
+        return `<div class="bg-white p-8 rounded-2xl border border-slate-200 text-center text-slate-500">該当する問題がありません。</div>`;
+      }
+
+      if (uiState.dictQuizOrder.length !== items.length) {
+        uiState.dictQuizOrder = items.map((_, i) => i);
+        uiState.dictQuizIndex = 0;
+      }
+
+      const actualIdx = uiState.dictQuizOrder[uiState.dictQuizIndex] ?? 0;
+      const item = items[actualIdx];
+      const marked = isMistake(item.id);
+      const isRandomHidden = uiState.dictQuizShuffle && !uiState.dictCurrentSubmitted;
+
+      let inputAreaHtml = '';
+      if (item.type === 'blank') {
+        inputAreaHtml = `
+          <div class="space-y-3">
+            <p class="text-xs font-semibold text-slate-500">空欄 (   ) に入る英語を1つずつ入力してください（↑↓キーで枠移動・Enterで次へ/判定）：</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${item.blanks.map((_, bIdx) => `
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-slate-400 w-8 shrink-0">(${bIdx + 1})</span>
+                  <input
+                    type="text"
+                    id="dict-blank-input-${bIdx}"
+                    value="${escapeHtml(uiState.dictUserInputs[bIdx] || '')}"
+                    ${uiState.dictCurrentSubmitted ? 'disabled' : ''}
+                    autocomplete="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                    placeholder="英単語を入力"
+                    onkeydown="handleBlankInputKeydown(event, 'dict-blank-input-', ${bIdx}, ${item.blanks.length}, submitDictQuiz)"
+                    class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:bg-slate-100"
+                  />
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (item.type === 'rewrite') {
+        inputAreaHtml = `
+          <div class="space-y-2">
+            <p class="text-xs font-semibold text-slate-500">書き換えた英文全文を入力してください（Enterで判定・もう一度Enterで次へ）：</p>
+            <input
+              type="text"
+              id="dict-rewrite-input"
+              value="${escapeHtml(uiState.dictUserInputs[0] || '')}"
+              ${uiState.dictCurrentSubmitted ? 'disabled' : ''}
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="英文を入力..."
+              onkeydown="if(event.key==='Enter'){ event.preventDefault(); submitDictQuiz(); }"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm sm:text-base font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:bg-slate-100"
+            />
+          </div>
+        `;
+      } else {
+        // translation
+        inputAreaHtml = `
+          <div class="space-y-2">
+            <p class="text-xs font-semibold text-slate-500">和訳全文を入力してください（Enterで解答表示・自己採点します）：</p>
+            <textarea
+              id="dict-trans-input"
+              rows="3"
+              ${uiState.dictCurrentSubmitted ? 'disabled' : ''}
+              placeholder="ここに日本語訳を入力..."
+              onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); submitDictQuiz(); }"
+              class="w-full rounded-xl border border-slate-300 p-3.5 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:bg-slate-100"
+            >${escapeHtml(uiState.dictUserInputs[0] || '')}</textarea>
+          </div>
+        `;
+      }
+
+      let feedbackHtml = '';
+      if (uiState.dictCurrentSubmitted) {
+        const unitRevealBadge = uiState.dictQuizShuffle ? `
+          <div class="mb-2 flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-xs font-bold">${escapeHtml(item.lesson)}</span>
+            <span class="text-xs font-bold text-slate-700">${escapeHtml(item.groupTitle)}</span>
+          </div>
+        ` : '';
+
+        const explanationBox = item.explanation ? `
+          <div class="mt-3 pt-3 border-t border-slate-200/80">
+            <span class="inline-block px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 text-xs font-bold mb-1">解説</span>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(item.explanation)}</p>
+          </div>
+        ` : '';
+
+        if (item.type === 'translation') {
+          feedbackHtml = `
+            <div class="mt-5 p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+              ${unitRevealBadge}
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-xs font-bold mb-1">模範解答</span>
+                <p class="text-base sm:text-lg font-bold text-slate-900">${escapeHtml(item.answerDisplay)}</p>
+              </div>
+              ${explanationBox}
+              <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-slate-600">自分の答案と照らし合わせて判定してください：</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="gradeDictSelf(true)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition">
+                    合っていた（次へ）
+                  </button>
+                  <button type="button" onclick="gradeDictSelf(false)" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold transition">
+                    間違えた（復習へ追加）
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          const isOk = uiState.dictCurrentResult === true;
+          feedbackHtml = `
+            <div class="mt-5 p-4 rounded-2xl border ${isOk ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'} space-y-2">
+              ${unitRevealBadge}
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-bold ${isOk ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+                  ${isOk ? '正解！（完全一致）' : '不正解（間違えた問題に追加されました）'}
+                </span>
+              </div>
+              <div>
+                <p class="text-xs font-semibold text-slate-500 mt-1">正解：</p>
+                <p class="text-sm sm:text-base font-bold text-slate-900">${escapeHtml(item.answerDisplay)}</p>
+              </div>
+              ${explanationBox}
+            </div>
+          `;
+        }
+      }
+
+      return `
+        <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs">
+          <!-- 上部メタ情報（ランダム出題時は解答前まで単元・テーマを非表示） -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              ${isRandomHidden ? `
+                <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">🎲 ランダム出題（単元非表示）</span>
+              ` : `
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">${escapeHtml(item.lesson)}</span>
+                <span class="text-xs sm:text-sm font-bold text-slate-700">${escapeHtml(item.groupTitle)}</span>
+              `}
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-semibold text-slate-500">問題 ${uiState.dictQuizIndex + 1} / ${items.length}</span>
+              <button type="button" onclick="toggleMistake('${item.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${marked ? 'bg-rose-50 border-rose-300 text-rose-700' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'}">
+                ${marked ? '★ 苦手リスト登録済' : '☆ 苦手リストに追加'}
+              </button>
+            </div>
+          </div>
+
+          <!-- 問題文（ヒントは一切含めない） -->
+          <div class="mb-5">
+            ${item.instruction ? `<p class="text-xs sm:text-sm font-bold text-indigo-600 mb-1.5">${escapeHtml(item.instruction)}</p>` : ''}
+            <p class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200">
+              ${escapeHtml(item.prompt)}
+            </p>
+          </div>
+
+          <!-- 入力エリア -->
+          ${inputAreaHtml}
+
+          <!-- 採点結果エリア -->
+          ${feedbackHtml}
+
+          <!-- ナビゲーションボタン -->
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+            <button type="button" onclick="prevDictQuiz()" ${uiState.dictQuizIndex === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50 disabled:opacity-40 transition">
+              ← 前の問題
+            </button>
+
+            <div class="flex items-center gap-2">
+              ${!uiState.dictCurrentSubmitted ? `
+                <button type="button" onclick="submitDictQuiz()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition">
+                  解答する
+                </button>
+              ` : `
+                <button type="button" onclick="nextDictQuiz()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-900 text-white shadow-xs transition">
+                  次の問題へ →
+                </button>
+              `}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function submitDictQuiz() {
+      if (uiState.dictCurrentSubmitted) return;
+      const items = getFilteredDictItems();
+      const actualIdx = uiState.dictQuizOrder[uiState.dictQuizIndex] ?? 0;
+      const item = items[actualIdx];
+      if (!item) return;
+
+      if (item.type === 'blank') {
+        const userVals = item.blanks.map((_, i) => {
+          const el = document.getElementById(`dict-blank-input-${i}`);
+          return el ? el.value : '';
+        });
+        uiState.dictUserInputs = userVals;
+        const allExact = item.blanks.every((ans, i) => normalizeStrict(userVals[i]) === ans);
+        uiState.dictCurrentSubmitted = true;
+        uiState.dictCurrentResult = allExact;
+        appState.stats.solved += 1;
+        if (allExact) {
+          appState.stats.correct += 1;
+        } else {
+          addMistake(item.id);
+        }
+        saveState();
+      } else if (item.type === 'rewrite') {
+        const el = document.getElementById('dict-rewrite-input');
+        const val = el ? el.value : '';
+        uiState.dictUserInputs = [val];
+        const isExact = normalizeStrict(val) === item.answer;
+        uiState.dictCurrentSubmitted = true;
+        uiState.dictCurrentResult = isExact;
+        appState.stats.solved += 1;
+        if (isExact) {
+          appState.stats.correct += 1;
+        } else {
+          addMistake(item.id);
+        }
+        saveState();
+      } else {
+        const el = document.getElementById('dict-trans-input');
+        const val = el ? el.value : '';
+        uiState.dictUserInputs = [val];
+        uiState.dictCurrentSubmitted = true;
+      }
+      render();
+    }
+
+    function gradeDictSelf(isCorrect) {
+      const items = getFilteredDictItems();
+      const actualIdx = uiState.dictQuizOrder[uiState.dictQuizIndex] ?? 0;
+      const item = items[actualIdx];
+      if (!item) return;
+
+      appState.stats.solved += 1;
+      if (isCorrect) {
+        appState.stats.correct += 1;
+        showToast('正解として記録しました', 'success');
+      } else {
+        addMistake(item.id);
+      }
+      saveState();
+      nextDictQuiz();
+    }
+
+    function nextDictQuiz() {
+      const items = getFilteredDictItems();
+      if (uiState.dictQuizIndex < items.length - 1) {
+        uiState.dictQuizIndex += 1;
+      } else {
+        uiState.dictQuizIndex = 0;
+        showToast('最後の問題まで終了しました。最初に戻ります。', 'info');
+      }
+      resetDictQuestionState();
+      render();
+    }
+
+    function prevDictQuiz() {
+      if (uiState.dictQuizIndex > 0) {
+        uiState.dictQuizIndex -= 1;
+        resetDictQuestionState();
+        render();
+      }
+    }
+
+    function setDictMode(mode) {
+      uiState.dictMode = mode;
+      render();
+    }
+    function setDictLessonFilter(lesson) {
+      uiState.dictLessonFilter = lesson;
+      uiState.dictGroupFilter = 'ALL';
+      resetDictQuizOrder();
+      render();
+    }
+    function setDictGroupFilter(groupId) {
+      uiState.dictGroupFilter = groupId;
+      resetDictQuizOrder();
+      render();
+    }
+    function toggleDictShuffle(checked) {
+      uiState.dictQuizShuffle = checked;
+      resetDictQuizOrder();
+      render();
+    }
+    function toggleDictTableHide() {
+      uiState.dictTableHideAnswers = !uiState.dictTableHideAnswers;
+      uiState.dictRevealedCells = {};
+      render();
+    }
+    function revealDictCell(id) {
+      uiState.dictRevealedCells[id] = true;
+      render();
+    }
+
+    // =========================================================================
+    // 5.5 教科書のTRY 1～4 セクション
+    // =========================================================================
+
+    function setTryLessonFilter(l) {
+      uiState.tryLessonFilter = l;
+      render();
+    }
+
+    function renderTrySection() {
+      const lessons = TRY_DATA.filter(l => uiState.tryLessonFilter === 'ALL' || l.lesson === uiState.tryLessonFilter);
+
+      return `
+        <div class="space-y-5">
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-lg font-bold text-slate-900">教科書のTRY 1～4 解答表</h2>
+                <p class="text-xs text-slate-500">ノートで解いた問題の答え合わせに使い、間違えた問題はチェックを入れて復習リストへ送れます。</p>
+              </div>
+              <div class="inline-flex rounded-xl bg-slate-100 p-1">
+                ${['ALL', 'Lesson 7', 'Lesson 8'].map(l => `
+                  <button type="button" onclick="setTryLessonFilter('${l}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition ${uiState.tryLessonFilter === l ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:bg-slate-200'}">
+                    ${l === 'ALL' ? 'すべて' : l}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          ${lessons.map(lessonObj => `
+            <div class="space-y-4">
+              <h3 class="text-base font-bold text-slate-800 px-1 flex items-center gap-2">
+                <span class="w-2 h-5 rounded-full bg-indigo-600 inline-block"></span>
+                <span>${escapeHtml(lessonObj.lesson)}</span>
+              </h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${lessonObj.sections.map(sec => `
+                  <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+                    <div class="bg-slate-800 text-white px-4 py-2.5 flex items-center justify-between">
+                      <span class="font-bold text-sm">${escapeHtml(lessonObj.lesson)} - ${escapeHtml(sec.tryName)}</span>
+                      <span class="text-xs text-slate-300">${sec.rows.length}項目</span>
+                    </div>
+                    <table class="w-full text-left border-collapse">
+                      <thead>
+                        <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500">
+                          <th class="py-2 px-4 w-20">番号</th>
+                          <th class="py-2 px-4">解答・解説</th>
+                          <th class="py-2 px-3 text-center w-24">間違えた</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-slate-100 text-sm">
+                        ${sec.rows.map(row => {
+                          const marked = isMistake(row.id);
+                          return `
+                            <tr class="hover:bg-slate-50/80 transition ${marked ? 'bg-rose-50/40' : ''}">
+                              <td class="py-2.5 px-4 font-bold text-slate-700 align-top">${escapeHtml(row.q)}</td>
+                              <td class="py-2.5 px-4 align-top">
+                                <div class="font-bold text-emerald-700">${escapeHtml(row.a)}</div>
+                                ${row.explanation ? `<p class="text-xs text-slate-500 mt-0.5 leading-relaxed">${escapeHtml(row.explanation)}</p>` : ''}
+                              </td>
+                              <td class="py-2.5 px-3 text-center align-top">
+                                <button type="button" onclick="toggleMistake('${row.id}')" class="px-2.5 py-1 rounded-lg text-xs font-bold border transition ${marked ? 'bg-rose-600 border-rose-600 text-white' : 'bg-white border-slate-300 text-slate-600 hover:bg-slate-100'}">
+                                  ${marked ? '✓ 復習中' : 'チェック'}
+                                </button>
+                              </td>
+                            </tr>
+                          `;
+                        }).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. 本文和訳セクション（Lesson 7 & Lesson 8）
+    // =========================================================================
+
+    function getFilteredTransData() {
+      return TEXT_TRANS_DATA.filter(item => uiState.transLessonFilter === 'ALL' || item.lesson === uiState.transLessonFilter);
+    }
+
+    function setTransLessonFilter(l) {
+      uiState.transLessonFilter = l;
+      uiState.transQuizIndex = 0;
+      uiState.transCurrentSubmitted = false;
+      uiState.transUserInput = '';
+      render();
+    }
+
+    function renderTransSection() {
+      const list = getFilteredTransData();
+
+      let html = `
+        <div class="space-y-5">
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-lg font-bold text-slate-900">本文和訳（Lesson 7 &amp; Lesson 8）</h2>
+                <p class="text-xs text-slate-500">英文の和訳を記述したあと、模範解答と照らし合わせて自己採点してください。</p>
+              </div>
+              <div class="inline-flex rounded-xl bg-slate-100 p-1">
+                <button type="button" onclick="setTransMode('quiz')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition ${uiState.transMode === 'quiz' ? 'bg-white text-indigo-600 shadow-xs' : 'text-slate-600 hover:text-slate-900'}">
+                  和訳演習
+                </button>
+                <button type="button" onclick="setTransMode('table')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition ${uiState.transMode === 'table' ? 'bg-white text-indigo-600 shadow-xs' : 'text-slate-600 hover:text-slate-900'}">
+                  一覧で確認
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+              <div class="inline-flex rounded-xl bg-slate-100 p-1">
+                ${['ALL', 'Lesson 7', 'Lesson 8'].map(l => `
+                  <button type="button" onclick="setTransLessonFilter('${l}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition ${uiState.transLessonFilter === l ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:bg-slate-200'}">
+                    ${l === 'ALL' ? `すべて (${TEXT_TRANS_DATA.length}文)` : l}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+      `;
+
+      if (uiState.transMode === 'table') {
+        html += `
+          <div class="space-y-3">
+            ${list.map(item => {
+              const marked = isMistake(item.id);
+              return `
+                <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-xs font-bold">${escapeHtml(item.lesson)} ${escapeHtml(item.label)}</span>
+                    <button type="button" onclick="toggleMistake('${item.id}')" class="px-3 py-1 rounded-xl text-xs font-semibold border transition ${marked ? 'bg-rose-50 border-rose-300 text-rose-700' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'}">
+                      ${marked ? '★ 苦手リスト登録済' : '☆ 苦手リストに追加'}
+                    </button>
+                  </div>
+                  <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">${escapeHtml(item.en)}</p>
+                  <p class="text-sm text-emerald-800 bg-emerald-50/70 p-3 rounded-xl border border-emerald-100 leading-relaxed">${escapeHtml(item.ja)}</p>
+                  ${item.explanation ? `
+                    <div class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-200 leading-relaxed">
+                      <span class="font-bold text-indigo-700 mr-1">解説:</span>${escapeHtml(item.explanation)}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        if (uiState.transQuizIndex >= list.length) {
+          uiState.transQuizIndex = 0;
+        }
+        const item = list[uiState.transQuizIndex];
+        const marked = isMistake(item.id);
+
+        html += `
+          <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">${escapeHtml(item.lesson)}</span>
+                <span class="text-sm font-bold text-slate-800">番号 ${escapeHtml(item.label)}</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="text-xs font-semibold text-slate-500">${uiState.transQuizIndex + 1} / ${list.length}</span>
+                <button type="button" onclick="toggleMistake('${item.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${marked ? 'bg-rose-50 border-rose-300 text-rose-700' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'}">
+                  ${marked ? '★ 苦手リスト登録済' : '☆ 苦手リストに追加'}
+                </button>
+              </div>
+            </div>
+
+            <!-- 英文（ヒントなし） -->
+            <div class="mb-5">
+              <p class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200">
+                ${escapeHtml(item.en)}
+              </p>
+            </div>
+
+            <!-- 和訳入力欄 -->
+            <div class="space-y-2">
+              <label for="trans-textarea" class="block text-xs font-semibold text-slate-500">日本語訳を入力してください（Enterで解答表示）：</label>
+              <textarea
+                id="trans-textarea"
+                rows="3"
+                ${uiState.transCurrentSubmitted ? 'disabled' : ''}
+                placeholder="ここに和訳を入力..."
+                onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); submitTransQuiz(); }"
+                class="w-full rounded-xl border border-slate-300 p-3.5 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:bg-slate-100"
+              >${escapeHtml(uiState.transUserInput)}</textarea>
+            </div>
+
+            ${uiState.transCurrentSubmitted ? `
+              <div class="mt-5 p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-xs font-bold mb-1">模範和訳</span>
+                  <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">${escapeHtml(item.ja)}</p>
+                </div>
+                ${item.explanation ? `
+                  <div class="pt-3 border-t border-slate-200">
+                    <span class="inline-block px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 text-xs font-bold mb-1">構文・和訳のポイント</span>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(item.explanation)}</p>
+                  </div>
+                ` : ''}
+                <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-semibold text-slate-600">自分の和訳と照らし合わせて判定してください：</span>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="gradeTransSelf(true)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition">
+                      合っていた（次へ）
+                    </button>
+                    <button type="button" onclick="gradeTransSelf(false)" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold transition">
+                      間違えた（復習へ追加）
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+              <button type="button" onclick="prevTransQuiz()" ${uiState.transQuizIndex === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50 disabled:opacity-40 transition">
+                ← 前の文
+              </button>
+              ${!uiState.transCurrentSubmitted ? `
+                <button type="button" onclick="submitTransQuiz()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition">
+                  解答を表示して照合する
+                </button>
+              ` : `
+                <button type="button" onclick="nextTransQuiz()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-900 text-white shadow-xs transition">
+                  次の文へ →
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+      }
+
+      html += `</div>`;
+      return html;
+    }
+
+    function setTransMode(mode) {
+      uiState.transMode = mode;
+      render();
+    }
+    function submitTransQuiz() {
+      const el = document.getElementById('trans-textarea');
+      uiState.transUserInput = el ? el.value : '';
+      uiState.transCurrentSubmitted = true;
+      render();
+    }
+    function gradeTransSelf(isCorrect) {
+      const list = getFilteredTransData();
+      const item = list[uiState.transQuizIndex];
+      appState.stats.solved += 1;
+      if (isCorrect) {
+        appState.stats.correct += 1;
+        showToast('正解として記録しました', 'success');
+      } else {
+        addMistake(item.id);
+      }
+      saveState();
+      nextTransQuiz();
+    }
+    function nextTransQuiz() {
+      const list = getFilteredTransData();
+      if (uiState.transQuizIndex < list.length - 1) {
+        uiState.transQuizIndex += 1;
+      } else {
+        uiState.transQuizIndex = 0;
+        showToast('最後の文まで終了しました。最初に戻ります。', 'info');
+      }
+      uiState.transCurrentSubmitted = false;
+      uiState.transUserInput = '';
+      render();
+    }
+    function prevTransQuiz() {
+      if (uiState.transQuizIndex > 0) {
+        uiState.transQuizIndex -= 1;
+        uiState.transCurrentSubmitted = false;
+        uiState.transUserInput = '';
+        render();
+      }
+    }
+
+    // =========================================================================
+    // 7. 単語セクション（スペル記述テスト & 一覧表）
+    // =========================================================================
+
+    function getFilteredVocab() {
+      return VOCAB_DATA.filter(v => uiState.vocabLessonFilter === 'ALL' || v.lesson === uiState.vocabLessonFilter);
+    }
+
+    function resetVocabQuizOrder() {
+      const list = getFilteredVocab();
+      const indices = list.map((_, i) => i);
+      uiState.vocabQuizOrder = uiState.vocabQuizShuffle ? shuffleArray(indices) : indices;
+      uiState.vocabQuizIndex = 0;
+      uiState.vocabCurrentSubmitted = false;
+      uiState.vocabCurrentResult = null;
+      uiState.vocabUserInput = '';
+    }
+
+    function renderVocabSection() {
+      const list = getFilteredVocab();
+
+      let html = `
+        <div class="space-y-5">
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-lg font-bold text-slate-900">新出単語・熟語（Lesson 7 &amp; 8）</h2>
+                <p class="text-xs text-slate-500">スペルテストは完全一致以外は不正解となります。一覧表では英語・日本語の片方を隠せます。</p>
+              </div>
+              <div class="inline-flex rounded-xl bg-slate-100 p-1">
+                <button type="button" onclick="setVocabMode('quiz')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition ${uiState.vocabMode === 'quiz' ? 'bg-white text-indigo-600 shadow-xs' : 'text-slate-600 hover:text-slate-900'}">
+                  スペルテスト
+                </button>
+                <button type="button" onclick="setVocabMode('table')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition ${uiState.vocabMode === 'table' ? 'bg-white text-indigo-600 shadow-xs' : 'text-slate-600 hover:text-slate-900'}">
+                  単語一覧表
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+              <div class="inline-flex rounded-xl bg-slate-100 p-1">
+                ${['ALL', 'Lesson 7', 'Lesson 8'].map(l => `
+                  <button type="button" onclick="setVocabLessonFilter('${l}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition ${uiState.vocabLessonFilter === l ? 'bg-indigo-600 text-white' : 'text-slate-600 hover:bg-slate-200'}">
+                    ${l === 'ALL' ? 'すべて (101語)' : l}
+                  </button>
+                `).join('')}
+              </div>
+
+              ${uiState.vocabMode === 'quiz' ? `
+                <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 ml-auto cursor-pointer select-none">
+                  <input type="checkbox" ${uiState.vocabQuizShuffle ? 'checked' : ''} onchange="toggleVocabShuffle(this.checked)" class="rounded text-indigo-600 focus:ring-indigo-500" />
+                  <span>ランダム出題</span>
+                </label>
+              ` : `
+                <div class="ml-auto inline-flex rounded-xl bg-slate-100 p-1">
+                  <button type="button" onclick="setVocabHideMode('none')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition ${uiState.vocabHideMode === 'none' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600'}">
+                    両方表示
+                  </button>
+                  <button type="button" onclick="setVocabHideMode('en')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition ${uiState.vocabHideMode === 'en' ? 'bg-amber-500 text-white shadow-xs' : 'text-slate-600'}">
+                    英語を隠す
+                  </button>
+                  <button type="button" onclick="setVocabHideMode('ja')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition ${uiState.vocabHideMode === 'ja' ? 'bg-amber-500 text-white shadow-xs' : 'text-slate-600'}">
+                    日本語を隠す
+                  </button>
+                </div>
+              `}
+            </div>
+          </div>
+      `;
+
+      if (uiState.vocabMode === 'table') {
+        html += `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-500">
+                    <th class="py-2.5 px-3 w-20">単元</th>
+                    <th class="py-2.5 px-4 w-5/12">英単語・表現</th>
+                    <th class="py-2.5 px-4 w-5/12">日本語の意味</th>
+                    <th class="py-2.5 px-3 text-center whitespace-nowrap">苦手</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-sm">
+                  ${list.map(v => {
+                    const marked = isMistake(v.id);
+                    const hideEn = uiState.vocabHideMode === 'en' && !uiState.vocabRevealedCells[v.id + '-en'];
+                    const hideJa = uiState.vocabHideMode === 'ja' && !uiState.vocabRevealedCells[v.id + '-ja'];
+                    return `
+                      <tr class="hover:bg-slate-50/80 transition">
+                        <td class="py-2.5 px-3 text-xs font-semibold text-slate-500 whitespace-nowrap">${escapeHtml(v.lesson)}</td>
+                        <td class="py-2.5 px-4">
+                          ${hideEn ? `
+                            <button type="button" onclick="revealVocabCell('${v.id}-en')" class="px-3 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-600 text-xs font-semibold">
+                              英語を表示
+                            </button>
+                          ` : `
+                            <span class="font-bold text-slate-900">${escapeHtml(v.en)}</span>
+                          `}
+                        </td>
+                        <td class="py-2.5 px-4">
+                          ${hideJa ? `
+                            <button type="button" onclick="revealVocabCell('${v.id}-ja')" class="px-3 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-600 text-xs font-semibold">
+                              意味を表示
+                            </button>
+                          ` : `
+                            <span class="text-slate-700">${escapeHtml(v.ja)}</span>
+                          `}
+                        </td>
+                        <td class="py-2.5 px-3 text-center">
+                          <button type="button" onclick="toggleMistake('${v.id}')" class="p-1.5 rounded-xl border transition ${marked ? 'bg-rose-50 border-rose-300 text-rose-600' : 'bg-white border-slate-200 text-slate-400 hover:text-rose-500'}">
+                            ${marked ? '★' : '☆'}
+                          </button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else {
+        if (uiState.vocabQuizOrder.length !== list.length) {
+          uiState.vocabQuizOrder = list.map((_, i) => i);
+          uiState.vocabQuizIndex = 0;
+        }
+        const actualIdx = uiState.vocabQuizOrder[uiState.vocabQuizIndex] ?? 0;
+        const item = list[actualIdx];
+        const marked = isMistake(item.id);
+        const isRandomHidden = uiState.vocabQuizShuffle && !uiState.vocabCurrentSubmitted;
+
+        html += `
+          <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
+              ${isRandomHidden ? `
+                <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">🎲 ランダム出題（単元非表示）</span>
+              ` : `
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">${escapeHtml(item.lesson)}</span>
+              `}
+              <div class="flex items-center gap-3">
+                <span class="text-xs font-semibold text-slate-500">${uiState.vocabQuizIndex + 1} / ${list.length}</span>
+                <button type="button" onclick="toggleMistake('${item.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${marked ? 'bg-rose-50 border-rose-300 text-rose-700' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'}">
+                  ${marked ? '★ 苦手リスト登録済' : '☆ 苦手リストに追加'}
+                </button>
+              </div>
+            </div>
+
+            <!-- 日本語の意味（ヒントなし） -->
+            <div class="mb-5">
+              <p class="text-xs font-semibold text-slate-400 mb-1">次の意味を表す英単語・表現をスペル入力せよ：</p>
+              <p class="text-lg sm:text-xl font-bold text-slate-900 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                ${escapeHtml(item.ja)}
+              </p>
+            </div>
+
+            <!-- スペル入力 -->
+            <div class="space-y-2">
+              <input
+                type="text"
+                id="vocab-spell-input"
+                value="${escapeHtml(uiState.vocabUserInput)}"
+                ${uiState.vocabCurrentSubmitted ? 'disabled' : ''}
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                placeholder="英単語・表現を入力..."
+                onkeydown="if(event.key==='Enter'){ event.preventDefault(); submitVocabQuiz(); }"
+                class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base font-bold tracking-wide focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:bg-slate-100"
+              />
+            </div>
+
+            ${uiState.vocabCurrentSubmitted ? `
+              <div class="mt-5 p-4 rounded-2xl border ${uiState.vocabCurrentResult ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'} space-y-2">
+                ${uiState.vocabQuizShuffle ? `
+                  <div class="mb-1">
+                    <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-xs font-bold">${escapeHtml(item.lesson)}</span>
+                  </div>
+                ` : ''}
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold ${uiState.vocabCurrentResult ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+                  ${uiState.vocabCurrentResult ? '正解！（完全一致）' : '不正解（間違えた問題に追加されました）'}
+                </span>
+                <div>
+                  <p class="text-xs font-semibold text-slate-500 mt-1">正解のスペル：</p>
+                  <p class="text-lg font-bold text-slate-900">${escapeHtml(item.en)}</p>
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+              <button type="button" onclick="prevVocabQuiz()" ${uiState.vocabQuizIndex === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 text-slate-700 hover:bg-slate-50 disabled:opacity-40 transition">
+                ← 前の単語
+              </button>
+              ${!uiState.vocabCurrentSubmitted ? `
+                <button type="button" onclick="submitVocabQuiz()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition">
+                  判定する
+                </button>
+              ` : `
+                <button type="button" onclick="nextVocabQuiz()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-900 text-white shadow-xs transition">
+                  次の単語へ →
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+      }
+
+      html += `</div>`;
+      return html;
+    }
+
+    function submitVocabQuiz() {
+      if (uiState.vocabCurrentSubmitted) return;
+      const list = getFilteredVocab();
+      const actualIdx = uiState.vocabQuizOrder[uiState.vocabQuizIndex] ?? 0;
+      const item = list[actualIdx];
+      if (!item) return;
+
+      const el = document.getElementById('vocab-spell-input');
+      const val = el ? el.value : '';
+      uiState.vocabUserInput = val;
+
+      // 完全一致以外は不正解
+      const isExact = normalizeStrict(val) === item.en;
+      uiState.vocabCurrentSubmitted = true;
+      uiState.vocabCurrentResult = isExact;
+
+      appState.stats.solved += 1;
+      if (isExact) {
+        appState.stats.correct += 1;
+      } else {
+        addMistake(item.id);
+      }
+      saveState();
+      render();
+    }
+
+    function nextVocabQuiz() {
+      const list = getFilteredVocab();
+      if (uiState.vocabQuizIndex < list.length - 1) {
+        uiState.vocabQuizIndex += 1;
+      } else {
+        uiState.vocabQuizIndex = 0;
+        showToast('最後の単語まで終了しました。最初に戻ります。', 'info');
+      }
+      uiState.vocabCurrentSubmitted = false;
+      uiState.vocabCurrentResult = null;
+      uiState.vocabUserInput = '';
+      render();
+    }
+
+    function prevVocabQuiz() {
+      if (uiState.vocabQuizIndex > 0) {
+        uiState.vocabQuizIndex -= 1;
+        uiState.vocabCurrentSubmitted = false;
+        uiState.vocabCurrentResult = null;
+        uiState.vocabUserInput = '';
+        render();
+      }
+    }
+
+    function setVocabMode(mode) {
+      uiState.vocabMode = mode;
+      render();
+    }
+    function setVocabLessonFilter(l) {
+      uiState.vocabLessonFilter = l;
+      resetVocabQuizOrder();
+      render();
+    }
+    function toggleVocabShuffle(checked) {
+      uiState.vocabQuizShuffle = checked;
+      resetVocabQuizOrder();
+      render();
+    }
+    function setVocabHideMode(mode) {
+      uiState.vocabHideMode = mode;
+      uiState.vocabRevealedCells = {};
+      render();
+    }
+    function revealVocabCell(key) {
+      uiState.vocabRevealedCells[key] = true;
+      render();
+    }
+
+    // =========================================================================
+    // 8. 間違えた問題コーナー（自動・手動登録一覧 & 苦手克服演習）
+    // =========================================================================
+
+    function getMistakeObjects() {
+      const result = [];
+      for (const id of appState.mistakes) {
+        const obj = getItemById(id);
+        if (obj) {
+          if (uiState.mistakeCatFilter === 'ALL' || obj.category === uiState.mistakeCatFilter) {
+            result.push(obj);
+          }
+        }
+      }
+      return result;
+    }
+
+    function renderMistakesSection() {
+      const items = getMistakeObjects();
+      const practiceableItems = items.filter(o => o.category !== 'try');
+
+      if (uiState.mistakePracticeActive && practiceableItems.length > 0) {
+        return renderMistakePracticeView(practiceableItems);
+      } else {
+        uiState.mistakePracticeActive = false;
+      }
+
+      return `
+        <div class="space-y-5">
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                  <span>間違えた問題・要復習コーナー</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">${appState.mistakes.length}件</span>
+                </h2>
+                <p class="text-xs text-slate-500 mt-0.5">演習で間違えた問題や、手動で追加した問題がここに集約されます。</p>
+              </div>
+
+              ${practiceableItems.length > 0 ? `
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="startMistakePractice(false)" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+                    順番に復習テスト (${practiceableItems.length}問)
+                  </button>
+                  <button type="button" onclick="startMistakePractice(true)" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+                    🎲 ランダム復習テスト
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- カテゴリフィルター -->
+            <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100">
+              ${[
+                { key: 'ALL', label: 'すべて' },
+                { key: 'dict', label: '辞書引き' },
+                { key: 'try', label: '教科書のTRY' },
+                { key: 'trans', label: '本文和訳' },
+                { key: 'vocab', label: '単語' }
+              ].map(c => `
+                <button type="button" onclick="setMistakeCatFilter('${c.key}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${uiState.mistakeCatFilter === c.key ? 'bg-slate-800 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">
+                  ${c.label}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          ${items.length === 0 ? `
+            <div class="bg-white p-10 rounded-2xl border border-slate-200 text-center space-y-2">
+              <p class="text-base font-bold text-slate-700">現在、登録されている問題はありません</p>
+              <p class="text-xs text-slate-500">各演習で不正解になると自動で追加されるほか、一覧表や問題画面の「☆」ボタンからいつでも手動追加できます。</p>
+            </div>
+          ` : `
+            <div class="space-y-3">
+              ${items.map(obj => {
+                let titleBadge = `${obj.categoryLabel} / ${obj.lesson}`;
+                let questionText = '';
+                let answerText = '';
+                let explanationText = obj.data.explanation || '';
+
+                if (obj.category === 'dict') {
+                  titleBadge += ` / ${obj.groupTitle}`;
+                  questionText = obj.data.prompt;
+                  answerText = obj.data.answerDisplay;
+                } else if (obj.category === 'try') {
+                  titleBadge += ` / ${obj.tryName}`;
+                  questionText = `問題番号: ${obj.data.q}`;
+                  answerText = `解答: ${obj.data.a}`;
+                } else if (obj.category === 'trans') {
+                  titleBadge += ` / ${obj.data.label}`;
+                  questionText = obj.data.en;
+                  answerText = obj.data.ja;
+                } else if (obj.category === 'vocab') {
+                  questionText = obj.data.ja;
+                  answerText = obj.data.en;
+                }
+
+                return `
+                  <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1.5 flex-1">
+                      <span class="inline-block px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-bold">
+                        ${escapeHtml(titleBadge)}
+                      </span>
+                      <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">${escapeHtml(questionText)}</p>
+                      <details class="group">
+                        <summary class="text-xs font-semibold text-indigo-600 cursor-pointer select-none hover:underline">
+                          解答・解説を確認する
+                        </summary>
+                        <div class="mt-1.5 space-y-1.5 bg-emerald-50 px-3 py-2.5 rounded-xl border border-emerald-100">
+                          <p class="text-sm font-bold text-emerald-800">${escapeHtml(answerText)}</p>
+                          ${explanationText ? `<p class="text-xs text-slate-700 leading-relaxed pt-1 border-t border-emerald-200/70">${escapeHtml(explanationText)}</p>` : ''}
+                        </div>
+                      </details>
+                    </div>
+                    <div class="shrink-0 flex sm:flex-col items-end justify-end gap-2">
+                      <button type="button" onclick="removeMistakeAndRefresh('${obj.data.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition">
+                        ✓ 克服済みにする（削除）
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderMistakePracticeView(practiceableItems) {
+      let orderedItems = practiceableItems;
+      if (uiState.mistakePracticeShuffle && uiState.mistakePracticeList.length === practiceableItems.length) {
+        orderedItems = uiState.mistakePracticeList.map(id => practiceableItems.find(p => p.data.id === id)).filter(Boolean);
+      }
+      if (uiState.mistakePracticeIndex >= orderedItems.length) {
+        uiState.mistakePracticeIndex = 0;
+      }
+      const obj = orderedItems[uiState.mistakePracticeIndex];
+      const isRandomHidden = uiState.mistakePracticeShuffle && !uiState.mistakePracticeSubmitted;
+
+      let promptHtml = '';
+      let inputHtml = '';
+      let answerDisplay = '';
+      let explanationText = obj.data.explanation || '';
+
+      if (obj.category === 'dict') {
+        const item = obj.data;
+        answerDisplay = item.answerDisplay;
+        promptHtml = `
+          ${item.instruction ? `<p class="text-xs font-bold text-indigo-600 mb-1">${escapeHtml(item.instruction)}</p>` : ''}
+          <p class="text-base sm:text-lg font-bold text-slate-900 bg-slate-50 p-4 rounded-xl border border-slate-200">${escapeHtml(item.prompt)}</p>
+        `;
+        if (item.type === 'blank') {
+          inputHtml = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${item.blanks.map((_, i) => `
+                <input type="text" id="mp-input-${i}" value="${escapeHtml(uiState.mistakePracticeInputs[i] || '')}" ${uiState.mistakePracticeSubmitted ? 'disabled' : ''} placeholder="(${i + 1}) を入力" autocomplete="off" autocapitalize="off" spellcheck="false" onkeydown="handleBlankInputKeydown(event, 'mp-input-', ${i}, ${item.blanks.length}, submitMistakePractice)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:bg-slate-100" />
+              `).join('')}
+            </div>
+          `;
+        } else if (item.type === 'rewrite') {
+          inputHtml = `<input type="text" id="mp-input-0" value="${escapeHtml(uiState.mistakePracticeInputs[0] || '')}" ${uiState.mistakePracticeSubmitted ? 'disabled' : ''} placeholder="書き換えた英文を入力..." autocomplete="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter'){ event.preventDefault(); submitMistakePractice(); }" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:bg-slate-100" />`;
+        } else {
+          inputHtml = `<textarea id="mp-input-0" rows="3" ${uiState.mistakePracticeSubmitted ? 'disabled' : ''} placeholder="和訳を入力..." onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); submitMistakePractice(); }" class="w-full rounded-xl border border-slate-300 p-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:bg-slate-100">${escapeHtml(uiState.mistakePracticeInputs[0] || '')}</textarea>`;
+        }
+      } else if (obj.category === 'trans') {
+        answerDisplay = obj.data.ja;
+        promptHtml = `<p class="text-base sm:text-lg font-bold text-slate-900 bg-slate-50 p-4 rounded-xl border border-slate-200">${escapeHtml(obj.data.en)}</p>`;
+        inputHtml = `<textarea id="mp-input-0" rows="3" ${uiState.mistakePracticeSubmitted ? 'disabled' : ''} placeholder="本文の和訳を入力..." onkeydown="if(event.key==='Enter' && !event.shiftKey){ event.preventDefault(); submitMistakePractice(); }" class="w-full rounded-xl border border-slate-300 p-3.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:bg-slate-100">${escapeHtml(uiState.mistakePracticeInputs[0] || '')}</textarea>`;
+      } else if (obj.category === 'vocab') {
+        answerDisplay = obj.data.en;
+        promptHtml = `<p class="text-lg font-bold text-slate-900 bg-slate-50 p-4 rounded-xl border border-slate-200">${escapeHtml(obj.data.ja)}</p>`;
+        inputHtml = `<input type="text" id="mp-input-0" value="${escapeHtml(uiState.mistakePracticeInputs[0] || '')}" ${uiState.mistakePracticeSubmitted ? 'disabled' : ''} placeholder="英単語・表現をスペル入力..." autocomplete="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter'){ event.preventDefault(); submitMistakePractice(); }" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-base font-bold focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:bg-slate-100" />`;
+      }
+
+      const isSelfGrade = obj.category === 'trans' || (obj.category === 'dict' && obj.data.type === 'translation');
+
+      return `
+        <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-xs space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold">苦手復習モード</span>
+              ${isRandomHidden ? `
+                <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">🎲 ランダム出題（単元非表示）</span>
+              ` : `
+                <span class="text-xs font-bold text-slate-600">${escapeHtml(obj.categoryLabel)} / ${escapeHtml(obj.lesson)}${obj.groupTitle ? ' / ' + escapeHtml(obj.groupTitle) : ''}</span>
+              `}
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-semibold text-slate-500">${uiState.mistakePracticeIndex + 1} / ${orderedItems.length}</span>
+              <button type="button" onclick="stopMistakePractice()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
+                一覧に戻る
+              </button>
+            </div>
+          </div>
+
+          <div>${promptHtml}</div>
+          <div>${inputHtml}</div>
+
+          ${uiState.mistakePracticeSubmitted ? `
+            <div class="p-4 rounded-2xl border ${isSelfGrade ? 'bg-slate-50 border-slate-200' : (uiState.mistakePracticeResult ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200')} space-y-3">
+              ${uiState.mistakePracticeShuffle ? `
+                <div>
+                  <span class="px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-xs font-bold">${escapeHtml(obj.categoryLabel)} / ${escapeHtml(obj.lesson)}${obj.groupTitle ? ' / ' + escapeHtml(obj.groupTitle) : ''}</span>
+                </div>
+              ` : ''}
+              ${!isSelfGrade ? `
+                <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-bold ${uiState.mistakePracticeResult ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+                  ${uiState.mistakePracticeResult ? '正解！（完全一致）' : '不正解'}
+                </span>
+              ` : ''}
+              <div>
+                <p class="text-xs font-semibold text-slate-500">解答：</p>
+                <p class="text-base font-bold text-slate-900">${escapeHtml(answerDisplay)}</p>
+              </div>
+              ${explanationText ? `
+                <div class="pt-2 border-t border-slate-200/80">
+                  <span class="inline-block px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 text-xs font-bold mb-1">解説</span>
+                  <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(explanationText)}</p>
+                </div>
+              ` : ''}
+              <div class="pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs text-slate-600">この問題をリストから外しますか？</span>
+                <button type="button" onclick="masterCurrentMistake('${obj.data.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                  ✓ 克服済みにする（リストから削除）
+                </button>
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+            <button type="button" onclick="stopMistakePractice()" class="px-4 py-2.5 rounded-xl text-xs font-semibold border border-slate-200 text-slate-600 hover:bg-slate-50">
+              終了する
+            </button>
+            ${!uiState.mistakePracticeSubmitted ? `
+              <button type="button" onclick="submitMistakePractice()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition">
+                解答を確認する
+              </button>
+            ` : `
+              <button type="button" onclick="nextMistakePractice()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-900 text-white transition">
+                次の問題へ →
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function setMistakeCatFilter(cat) {
+      uiState.mistakeCatFilter = cat;
+      render();
+    }
+    function removeMistakeAndRefresh(id) {
+      removeMistake(id);
+      render();
+    }
+    function startMistakePractice(shuffle = false) {
+      const items = getMistakeObjects().filter(o => o.category !== 'try');
+      const ids = items.map(o => o.data.id);
+      uiState.mistakePracticeShuffle = shuffle;
+      uiState.mistakePracticeList = shuffle ? shuffleArray(ids) : ids;
+      uiState.mistakePracticeActive = true;
+      uiState.mistakePracticeIndex = 0;
+      uiState.mistakePracticeSubmitted = false;
+      uiState.mistakePracticeResult = null;
+      uiState.mistakePracticeInputs = [];
+      render();
+    }
+    function stopMistakePractice() {
+      uiState.mistakePracticeActive = false;
+      render();
+    }
+    function submitMistakePractice() {
+      const items = getMistakeObjects().filter(o => o.category !== 'try');
+      let orderedItems = items;
+      if (uiState.mistakePracticeShuffle && uiState.mistakePracticeList.length === items.length) {
+        orderedItems = uiState.mistakePracticeList.map(id => items.find(p => p.data.id === id)).filter(Boolean);
+      }
+      const obj = orderedItems[uiState.mistakePracticeIndex];
+      if (!obj) return;
+
+      if (obj.category === 'dict' && obj.data.type === 'blank') {
+        const vals = obj.data.blanks.map((_, i) => {
+          const el = document.getElementById(`mp-input-${i}`);
+          return el ? el.value : '';
+        });
+        uiState.mistakePracticeInputs = vals;
+        uiState.mistakePracticeResult = obj.data.blanks.every((ans, i) => normalizeStrict(vals[i]) === ans);
+      } else if (obj.category === 'dict' && obj.data.type === 'rewrite') {
+        const el = document.getElementById('mp-input-0');
+        const val = el ? el.value : '';
+        uiState.mistakePracticeInputs = [val];
+        uiState.mistakePracticeResult = normalizeStrict(val) === obj.data.answer;
+      } else if (obj.category === 'vocab') {
+        const el = document.getElementById('mp-input-0');
+        const val = el ? el.value : '';
+        uiState.mistakePracticeInputs = [val];
+        uiState.mistakePracticeResult = normalizeStrict(val) === obj.data.en;
+      } else {
+        const el = document.getElementById('mp-input-0');
+        uiState.mistakePracticeInputs = [el ? el.value : ''];
+        uiState.mistakePracticeResult = null;
+      }
+
+      uiState.mistakePracticeSubmitted = true;
+      render();
+    }
+    function nextMistakePractice() {
+      const items = getMistakeObjects().filter(o => o.category !== 'try');
+      if (items.length === 0) {
+        uiState.mistakePracticeActive = false;
+      } else {
+        uiState.mistakePracticeIndex = (uiState.mistakePracticeIndex + 1) % items.length;
+      }
+      uiState.mistakePracticeSubmitted = false;
+      uiState.mistakePracticeResult = null;
+      uiState.mistakePracticeInputs = [];
+      render();
+    }
+    function masterCurrentMistake(id) {
+      removeMistake(id);
+      const items = getMistakeObjects().filter(o => o.category !== 'try');
+      if (items.length === 0) {
+        uiState.mistakePracticeActive = false;
+      } else if (uiState.mistakePracticeIndex >= items.length) {
+        uiState.mistakePracticeIndex = 0;
+      }
+      uiState.mistakePracticeSubmitted = false;
+      uiState.mistakePracticeResult = null;
+      uiState.mistakePracticeInputs = [];
+      render();
+    }
+
+    // =========================================================================
+    // 9. キーボード操作支援（矢印キーでの枠移動・Enterでの連続進行） & メイン描画
+    // =========================================================================
+
+    /**
+     * 複数空欄入力時のキー操作（矢印キーでの枠移動 & Enterでの次枠フォーカス/採点実行）
+     */
+    function handleBlankInputKeydown(event, prefix, idx, total, submitFn) {
+      if (event.key === 'ArrowDown' || (event.key === 'ArrowRight' && event.target.selectionStart === event.target.value.length)) {
+        if (idx < total - 1) {
+          event.preventDefault();
+          const nextEl = document.getElementById(`${prefix}${idx + 1}`);
+          if (nextEl) nextEl.focus();
+        }
+      } else if (event.key === 'ArrowUp' || (event.key === 'ArrowLeft' && event.target.selectionStart === 0)) {
+        if (idx > 0) {
+          event.preventDefault();
+          const prevEl = document.getElementById(`${prefix}${idx - 1}`);
+          if (prevEl) prevEl.focus();
+        }
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        if (idx < total - 1) {
+          const nextEl = document.getElementById(`${prefix}${idx + 1}`);
+          if (nextEl) nextEl.focus();
+        } else {
+          submitFn();
+        }
+      }
+    }
+
+    /**
+     * 解答表示後のEnterキー押下で自動的に次の問題へ進むグローバルショートカット
+     */
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' || event.isComposing) return;
+      // モーダルが開いているときは無効
+      const dataModal = document.getElementById('data-modal');
+      const confirmModal = document.getElementById('confirm-modal');
+      if ((dataModal && !dataModal.classList.contains('hidden')) || (confirmModal && !confirmModal.classList.contains('hidden'))) {
+        return;
+      }
+
+      if (uiState.activeTab === 'dict' && uiState.dictMode === 'quiz' && uiState.dictCurrentSubmitted) {
+        // 自己採点型の和訳問題以外（自動採点済みの問題）はEnterで次の問題へ
+        const items = getFilteredDictItems();
+        const actualIdx = uiState.dictQuizOrder[uiState.dictQuizIndex] ?? 0;
+        const item = items[actualIdx];
+        if (item && item.type !== 'translation') {
+          event.preventDefault();
+          nextDictQuiz();
+        }
+      } else if (uiState.activeTab === 'vocab' && uiState.vocabMode === 'quiz' && uiState.vocabCurrentSubmitted) {
+        event.preventDefault();
+        nextVocabQuiz();
+      } else if (uiState.activeTab === 'mistakes' && uiState.mistakePracticeActive && uiState.mistakePracticeSubmitted) {
+        event.preventDefault();
+        nextMistakePractice();
+      }
+    });
+
+    /**
+     * 問題切り替わり時に最初の入力欄へ自動フォーカスする
+     */
+    function autoFocusCurrentInput() {
+      requestAnimationFrame(() => {
+        if (uiState.activeTab === 'dict' && uiState.dictMode === 'quiz' && !uiState.dictCurrentSubmitted) {
+          const el = document.getElementById('dict-blank-input-0') || document.getElementById('dict-rewrite-input') || document.getElementById('dict-trans-input');
+          if (el) el.focus();
+        } else if (uiState.activeTab === 'trans' && uiState.transMode === 'quiz' && !uiState.transCurrentSubmitted) {
+          const el = document.getElementById('trans-textarea');
+          if (el) el.focus();
+        } else if (uiState.activeTab === 'vocab' && uiState.vocabMode === 'quiz' && !uiState.vocabCurrentSubmitted) {
+          const el = document.getElementById('vocab-spell-input');
+          if (el) el.focus();
+        } else if (uiState.activeTab === 'mistakes' && uiState.mistakePracticeActive && !uiState.mistakePracticeSubmitted) {
+          const el = document.getElementById('mp-input-0');
+          if (el) el.focus();
+        }
+      });
+    }
+
+    function switchTab(tabName) {
+      uiState.activeTab = tabName;
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const t = btn.getAttribute('data-tab');
+        if (t === 'mistakes') {
+          if (t === tabName) {
+            btn.className = 'nav-tab px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 bg-rose-600 text-white shadow-sm';
+          } else {
+            btn.className = 'nav-tab px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200';
+          }
+        } else {
+          if (t === tabName) {
+            btn.className = 'nav-tab px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm';
+          } else {
+            btn.className = 'nav-tab px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 text-slate-600 hover:bg-slate-100';
+          }
+        }
+      });
+      render();
+    }
+
+    function render() {
+      const main = document.getElementById('app-main');
+      if (!main) return;
+
+      if (uiState.activeTab === 'home') {
+        main.innerHTML = renderHomeSection();
+      } else if (uiState.activeTab === 'dict') {
+        main.innerHTML = renderDictSection();
+      } else if (uiState.activeTab === 'try') {
+        main.innerHTML = renderTrySection();
+      } else if (uiState.activeTab === 'trans') {
+        main.innerHTML = renderTransSection();
+      } else if (uiState.activeTab === 'vocab') {
+        main.innerHTML = renderVocabSection();
+      } else if (uiState.activeTab === 'mistakes') {
+        main.innerHTML = renderMistakesSection();
+      }
+
+      updateMistakeBadge();
+      autoFocusCurrentInput();
+    }
+
+    // 初期化処理
+    window.addEventListener('DOMContentLoaded', () => {
+      // タブ切り替えイベント
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      // データモーダル開閉
+      const dataModal = document.getElementById('data-modal');
+      const confirmModal = document.getElementById('confirm-modal');
+
+      document.getElementById('btn-open-data-modal').addEventListener('click', () => {
+        document.getElementById('import-json-text').value = '';
+        dataModal.classList.remove('hidden');
+        dataModal.classList.add('flex');
+      });
+
+      document.getElementById('btn-close-data-modal').addEventListener('click', () => {
+        dataModal.classList.add('hidden');
+        dataModal.classList.remove('flex');
+      });
+
+      // JSONファイル保存
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'comm1_term2_backup.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('バックアップファイルをダウンロードしました', 'success');
+      });
+
+      // クリップボードにコピー（document.execCommand('copy')使用）
+      document.getElementById('btn-copy-json').addEventListener('click', () => {
+        const textarea = document.getElementById('import-json-text');
+        textarea.value = JSON.stringify(appState);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast('バックアップデータをコピーしました', 'success');
+        } catch (e) {
+          showToast('コピーに失敗しました', 'error');
+        }
+      });
+
+      // バックアップ復元
+      document.getElementById('btn-import-json').addEventListener('click', () => {
+        const raw = document.getElementById('import-json-text').value.trim();
+        if (!raw) {
+          showToast('復元するデータを貼り付けてください', 'warn');
+          return;
+        }
+        try {
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.mistakes)) {
+            throw new Error('Invalid format');
+          }
+          appState = {
+            mistakes: parsed.mistakes,
+            stats: parsed.stats || { solved: 0, correct: 0 }
+          };
+          saveState();
+          dataModal.classList.add('hidden');
+          dataModal.classList.remove('flex');
+          render();
+          showToast('学習データを復元しました', 'success');
+        } catch (e) {
+          showToast('データの形式が正しくありません', 'error');
+        }
+      });
+
+      // 初期化確認ダイアログ
+      document.getElementById('btn-reset-all').addEventListener('click', () => {
+        confirmModal.classList.remove('hidden');
+        confirmModal.classList.add('flex');
+      });
+
+      document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+        confirmModal.classList.add('hidden');
+        confirmModal.classList.remove('flex');
+      });
+
+      document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+        appState = JSON.parse(JSON.stringify(defaultState));
+        saveState();
+        confirmModal.classList.add('hidden');
+        confirmModal.classList.remove('flex');
+        dataModal.classList.add('hidden');
+        dataModal.classList.remove('flex');
+        render();
+        showToast('すべての学習データを初期化しました', 'info');
+      });
+
+      // 初回レンダリング
+      resetDictQuizOrder();
+      resetVocabQuizOrder();
+      render();
+    });
+  </script>
+</body>
+</html>
